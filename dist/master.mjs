@@ -18,21 +18,29 @@ const m1Supports = {
   SMSBU32: {practice:'smsbu32', support:'fiche1.pdf'},
 };
 const m2Supports = {
+  SMSCU65: {chooseModule:true},
   SMSCU66: {practice:'m2-llm-project', support:'Large Language Models in Data Science · semaines 1 à 6'},
   SMSCU67: {chooseModule:true},
   SMSCU68: {chooseModule:true},
-  SMSCU69: {practice:'m2-journal', support:'Journal club · How to Define and Execute Your Data and AI Strategy'},
   SMSDU27: {practice:'m2-simulation', support:'Stochastic Modeling and Simulation for Data Science · six séances'},
 };
 
 const m2Modules = {
+  SMSCU65: [
+    {code:'SMSC65A', title:'Informatique SD 1 · Apprentissage automatique', practice:'m2-cs-intro', support:'Science des données 1 – M2 DS et TD'},
+    {code:'SMSC65B', title:'Informatique SD 2'},
+  ],
+  SMSCU66: [
+    {code:'SMSCU66-PYTHON', title:'Programmation Python', practice:'m2-python', support:'Six supports Python pour la science des données', local:true},
+  ],
   SMSCU67: [
-    {code:'SMSC56A', title:'Mathématiques de la science des données 1', practice:'m2-ddpm', support:'Cours et TP sur les modèles de diffusion DDPM'},
+    {code:'SMSC56A', title:'Mathématiques de la science des données 1', practice:'m2-ddpm', support:'Cours et TP · diffusion DDPM, VAE, débruitage et Plug-and-Play'},
     {code:'SMSC67A', title:'Mathématiques de la science des données 2', practice:'m2-svm', support:'Optimisation sous contraintes et TP SVM'},
   ],
   SMSCU68: [
     {code:'SMSC57A', title:'Statistique de la science des données 1', practice:'m2-decisions', support:'Décision, validation, arbres, forêts et calibration'},
-    {code:'SMSC68A', title:'Statistique de la science des données 2', practice:'m2-missing', support:'Données manquantes, modèle gaussien et imputation'},
+    {code:'SMSC68A', title:'Statistique de la science des données 2', practice:'m2-missing', support:'CM 1–4 et TP · EM, données manquantes et imputation'},
+    {code:'SMSCU68-JC', title:'Journal club', practice:'m2-journal', support:'Articles et exposé sur la stratégie data/IA, la prédiction et l’inférence', local:true},
   ],
 };
 

@@ -1,3 +1,5 @@
+import { semester3Notes } from './m2-semester3-notes.mjs';
+
 const regularization = {
   smsau23: [{
     id:'ridge-definition',
@@ -369,7 +371,7 @@ const newM2Notes = {
     }
   ]
 };
-export const courseNotes = {
+const originalNotes = {
   ...newM2Notes,
   ...passages,
   smsau23:[...regularization.smsau23,...passages.smsau23],
@@ -389,4 +391,10 @@ export const courseNotes = {
   smsbu27:[kkt('Optimisation M1 · M1DS_optimization_classnotes.pdf, p. 39 du PDF · théorème 5.6'),...passages.smsbu27],
   'm2-svm':[kkt('Mathématiques SD 2 · M2DS_MathSD2_cours.pdf, p. 17–18 du PDF · théorèmes 2.6 et 2.8 ; TP1, p. 2',
     'Dans le TP SVM, la complémentarité aide à montrer que seuls les vecteurs de support interviennent dans le calcul du séparateur.'),...passages['m2-svm']],
+};
+
+export const courseNotes = {
+  ...originalNotes,
+  ...Object.fromEntries(Object.entries(semester3Notes).map(([course,notes]) =>
+    [course,[...(originalNotes[course] ?? []),...notes]])),
 };

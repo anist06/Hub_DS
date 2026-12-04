@@ -24,6 +24,9 @@ assert.equal(new Set(units.map(unit => unit.code)).size,units.length);
 assert.ok([1,2,3,4].every(semester => units.some(unit => unit.semester === semester)));
 assert.ok(units.every(unit => !unit.practice || courses.some(course => course.id === unit.practice)));
 assert.equal(orientation.length,4);
+assert.equal(units.find(unit => unit.code === 'SMSCU66-PYTHON').parent,'SMSCU66');
+assert.equal(units.find(unit => unit.code === 'SMSCU68-JC').parent,'SMSCU68');
+assert.equal(units.find(unit => unit.code === 'SMSC65A').practice,'m2-cs-intro');
 for (const unit of units.filter(unit => unit.support)) {
   const pack = courses.find(course => course.id === unit.practice);
   assert.ok(pack?.cards.length && pack.cards.every(card => card.source));

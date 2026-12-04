@@ -1,3 +1,4 @@
+import { semester3Cards } from './m2-semester3.mjs';
 import { m2Cards, newM2Courses } from './m2-practice.mjs';
 import { supplementalCards } from './ue-practice.mjs';
 
@@ -1043,10 +1044,12 @@ const linearModelQuiz = [
 const extraQuestions = {smsau23:linearModelQuiz, smsau26:sqlQuiz};
 export const courses = [
   ...masterSubjects,
-  ...newM2Courses,
+  ...newM2Courses.map(pack => ({...pack, cards:[...pack.cards, ...(semester3Cards[pack.id] ?? [])]})),
+  {id:'m2-python',track:'data',title:'Programmation Python',source:'Python pour la science des données',cards:semester3Cards['m2-python']},
+  {id:'m2-cs-intro',track:'data',title:'Informatique SD 1',source:'Science des données 1 – M2 DS',cards:semester3Cards['m2-cs-intro']},
   {id:'m2-llm-project', track:'data', title:'Mener un projet scientifique · LLM', source:'Large Language Models in Data Science · semaines 1 à 6',
     cards:[...llmModules.flatMap(module => module.cards.map(card => ({...card,id:module.id + '-' + card.id,source:module.title + ' · ' + module.source}))), ...m2Cards['m2-llm-project']]},
-  ...m2Packs.map(pack => ({...pack, cards:[...pack.cards, ...(supplementalCards[pack.id] ?? m2Cards[pack.id] ?? [])]})),
+  ...m2Packs.map(pack => ({...pack, cards:[...pack.cards, ...(supplementalCards[pack.id] ?? m2Cards[pack.id] ?? []), ...(semester3Cards[pack.id] ?? [])]})),
   ...m1Packs.map(pack => ({...pack, cards:[...pack.cards, ...(extraQuestions[pack.id] ?? supplementalCards[pack.id] ?? [])]})),
   ...llmModules.map(module => ({...module, track:'data', subject:'LLM & Data Science'})),
 ];

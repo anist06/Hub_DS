@@ -22,7 +22,7 @@ export function initDiscovery({openPractice, openQuiz, resetQuiz}) {
     group.label = (semester <= 2 ? 'M1' : 'M2') + ' · semestre ' + semester;
     for (const unit of units.filter(item => item.semester === semester)) {
       const suffix = unit.chooseModule ? ' · choisir un module ci-dessous' : unit.support ? '' : ' · support manquant';
-      const label = (unit.parent ? '↳ ' : '') + unit.title + ' · ' + unit.code + suffix;
+      const label = (unit.parent ? '↳ ' : '') + unit.title + ' · ' + (unit.local ? unit.parent : unit.code) + suffix;
       const option = add('option',label,group);
       option.value = unit.code;
       option.disabled = Boolean(unit.chooseModule || !unit.support);
@@ -35,7 +35,7 @@ export function initDiscovery({openPractice, openQuiz, resetQuiz}) {
     const unit = units.find(item => item.code === select.value);
     if (!unit) return;
     add('h3',unit.title,details);
-    add('p',[unit.code,'S' + unit.semester,unit.ects && unit.ects + ' ECTS',unit.optional && 'Option'].filter(Boolean).join(' · '),details);
+    add('p',[unit.local ? 'Composante de ' + unit.parent : unit.code,'S' + unit.semester,unit.ects && unit.ects + ' ECTS',unit.optional && 'Option'].filter(Boolean).join(' · '),details);
     link('Consulter la maquette AMU',programme.source,details);
     if (unit.practice) {
       add('p',unit.support ? 'Support partiel · ' + unit.support : 'Des cartes de démonstration sont disponibles sur une notion liée.',details);
