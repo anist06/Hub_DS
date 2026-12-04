@@ -1,4 +1,4 @@
-export const courseNotes = {
+const regularization = {
   smsau23: [{
     id:'ridge-definition',
     aliases:['ridge','régression ridge','régularisation ridge'],
@@ -25,3 +25,172 @@ export const courseNotes = {
     ].join('\n\n'),
   }],
 };
+
+const passages = {
+  "smsau20": [
+    {
+      "id": "rank-nullity",
+      "aliases": [
+        "théorème du rang",
+        "rang et noyau",
+        "dimension du noyau"
+      ],
+      "source": "Applied mathematics · Lecture_1.pdf, p. 14",
+      "text": "Pour une application linéaire de domaine de dimension finie, la dimension du domaine est la somme du rang et de la dimension du noyau. Le rang est la dimension de l’image. Pour une matrice à n colonnes, la dimension du noyau vaut donc n moins le rang.",
+      "markdown": "### Théorème du rang\n\nPour une application linéaire de domaine de dimension finie, la dimension du domaine est la somme du rang et de la dimension du noyau. Le rang est la dimension de l’image. Pour une matrice à n colonnes, la dimension du noyau vaut donc n moins le rang."
+    }
+  ],
+  "smsau21": [
+    {
+      "id": "regression-variables",
+      "aliases": [
+        "variable explicative",
+        "variable réponse",
+        "modèle statistique"
+      ],
+      "source": "Statistics · regression.pdf, p. 3 et 5",
+      "text": "Un modèle statistique représente une relation entre une variable réponse et une ou plusieurs variables explicatives. Dans l’exemple du support, la réponse est le taux de croissance bactérienne. La variable explicative sert à modéliser ou prédire cette réponse.",
+      "markdown": "### Variables dans un modèle statistique\n\nUn modèle statistique représente une relation entre une variable réponse et une ou plusieurs variables explicatives. Dans l’exemple du support, la réponse est le taux de croissance bactérienne. La variable explicative sert à modéliser ou prédire cette réponse."
+    },
+    {
+      "id": "slope-ci",
+      "aliases": [
+        "intervalle de confiance pour la pente",
+        "incertitude de la pente"
+      ],
+      "source": "Statistics · 00_problems.pdf, p. 1",
+      "text": "Dans l’exercice de régression, construire un intervalle de confiance pour la pente sert à exprimer l’incertitude autour de l’estimation de ce coefficient. L’intervalle concerne la pente, tandis qu’un intervalle de prédiction concerne la valeur d’une observation future.",
+      "markdown": "### Intervalle de confiance pour la pente\n\nDans l’exercice de régression, construire un intervalle de confiance pour la pente sert à exprimer l’incertitude autour de l’estimation de ce coefficient. L’intervalle concerne la pente, tandis qu’un intervalle de prédiction concerne la valeur d’une observation future."
+    }
+  ],
+  "smsau23": [
+    {
+      "id": "ols-course",
+      "aliases": [
+        "moindres carrés",
+        "résidu",
+        "résidus"
+      ],
+      "source": "Modèle linéaire · Chapitre 1, p. 23–26 du PDF",
+      "text": "Le résidu est la valeur observée moins la valeur ajustée. L’estimateur des moindres carrés choisit les coefficients qui minimisent la somme des résidus au carré.",
+      "markdown": "### Moindres carrés et résidus\n\nLe résidu est la valeur observée moins la valeur ajustée. L’estimateur des moindres carrés choisit les coefficients qui minimisent la somme des résidus au carré."
+    },
+    {
+      "id": "prediction-course",
+      "aliases": [
+        "intervalle de prédiction",
+        "intervalle de confiance"
+      ],
+      "source": "Modèle linéaire · Chapitre 2, p. 35 et 41–42 du PDF",
+      "text": "À covariables fixées, l’intervalle de confiance de la réponse moyenne traduit l’incertitude sur sa moyenne estimée. L’intervalle de prédiction d’une nouvelle observation inclut aussi sa variabilité propre.",
+      "markdown": "### Prédiction et réponse moyenne\n\nÀ covariables fixées, l’intervalle de confiance de la réponse moyenne traduit l’incertitude sur sa moyenne estimée. L’intervalle de prédiction d’une nouvelle observation inclut aussi sa variabilité propre."
+    }
+  ],
+  "smsau24": [
+    {
+      "id": "aggregation-course",
+      "aliases": [
+        "agrégation",
+        "agréger"
+      ],
+      "source": "Données : manipulation et visualisation · Données_CM3.pdf, p. 17",
+      "text": "L’agrégation résume un ensemble de données par une opération comme une somme ou une moyenne. Pour obtenir un résumé par catégorie, on applique le calcul séparément à chaque groupe.",
+      "markdown": "### Agrégation de données\n\nL’agrégation résume un ensemble de données par une opération comme une somme ou une moyenne. Pour obtenir un résumé par catégorie, on applique le calcul séparément à chaque groupe."
+    },
+    {
+      "id": "merge-course",
+      "aliases": [
+        "jointure",
+        "fusion",
+        "merge"
+      ],
+      "source": "Données : manipulation et visualisation · Données_CM3.pdf, p. 17 et 25",
+      "text": "Une jointure rapproche les lignes de deux tables au moyen d’une clé. Dans l’exemple du cours, une table est enrichie par les noms d’aéroports en utilisant leur code FAA.",
+      "markdown": "### Fusion et jointure\n\nUne jointure rapproche les lignes de deux tables au moyen d’une clé. Dans l’exemple du cours, une table est enrichie par les noms d’aéroports en utilisant leur code FAA."
+    }
+  ],
+  "smsau26": [
+    {
+      "id": "projection-cm",
+      "aliases": [
+        "projection"
+      ],
+      "source": "Cours Bases de données.pdf, p. 24 · Projection",
+      "text": "La projection conserve les attributs nommés dans l’opération et élimine les tuples devenus identiques dans le modèle relationnel. L’exemple du cours projette la relation Localisation sur le seul attribut pays.",
+      "markdown": "### Projection d’une relation\n\nLa projection conserve les attributs nommés dans l’opération et élimine les tuples devenus identiques dans le modèle relationnel. L’exemple du cours projette la relation Localisation sur le seul attribut pays."
+    },
+    {
+      "id": "selection-cm",
+      "aliases": [
+        "sélection",
+        "restriction"
+      ],
+      "source": "Cours Bases de données.pdf, p. 23 · Restriction",
+      "text": "La sélection conserve les tuples qui vérifient un prédicat et conserve le schéma de la relation. Le cours filtre par exemple les localisations dont le pays vaut Chine.",
+      "markdown": "### Sélection ou restriction\n\nLa sélection conserve les tuples qui vérifient un prédicat et conserve le schéma de la relation. Le cours filtre par exemple les localisations dont le pays vaut Chine."
+    },
+    {
+      "id": "join-cm",
+      "aliases": [
+        "jointure",
+        "join"
+      ],
+      "source": "Cours Bases de données.pdf, p. 25 · Jointure",
+      "text": "La jointure associe les tuples de deux relations qui vérifient la condition de liaison. Dans le cours, les relations Sommet et Localisation sont associées par le nom du sommet.",
+      "markdown": "### Jointure de deux relations\n\nLa jointure associe les tuples de deux relations qui vérifient la condition de liaison. Dans le cours, les relations Sommet et Localisation sont associées par le nom du sommet."
+    }
+  ],
+  "smsbu27": [
+    {
+      "id": "block-optim",
+      "aliases": [
+        "optimisation par blocs",
+        "nnls",
+        "factorisation non négative"
+      ],
+      "source": "Optimisation · lab2_M1optim.pdf, p. 1–2",
+      "text": "Dans la factorisation étudiée, le problème n’est pas convexe conjointement en W et H. En fixant un des deux facteurs, le problème d’optimisation de l’autre devient convexe et se ramène à des moindres carrés sous contrainte de non-négativité.",
+      "markdown": "### Optimisation par blocs\n\nDans la factorisation étudiée, le problème n’est pas convexe conjointement en W et H. En fixant un des deux facteurs, le problème d’optimisation de l’autre devient convexe et se ramène à des moindres carrés sous contrainte de non-négativité."
+    }
+  ],
+  "smsbu28": [
+    {
+      "id": "markov-td",
+      "aliases": [
+        "propriété de markov",
+        "transition",
+        "chaîne de markov"
+      ],
+      "source": "Markov chains · TD1.pdf, p. 1, exercice 1",
+      "text": "Dans la chaîne homogène de l’exercice, pᵢⱼ est la probabilité de passer de l’état i à l’état j au pas suivant. Conditionnellement à l’état actuel, connaître les états antérieurs ne change pas cette probabilité de transition.",
+      "markdown": "### Propriété de Markov et transition\n\nDans la chaîne homogène de l’exercice, pᵢⱼ est la probabilité de passer de l’état i à l’état j au pas suivant. Conditionnellement à l’état actuel, connaître les états antérieurs ne change pas cette probabilité de transition."
+    }
+  ],
+  "smsbu32": [
+    {
+      "id": "distance-td",
+      "aliases": [
+        "manhattan",
+        "distance euclidienne"
+      ],
+      "source": "Classification · TP distances, fiche1.pdf, p. 2, exercice 2",
+      "text": "L’exercice compare les deux distances entre des points du plan. Manhattan somme les écarts absolus sur les coordonnées. L’euclidienne prend la racine carrée de la somme des carrés des écarts. La distance de Manhattan est supérieure ou égale à la distance euclidienne.",
+      "markdown": "### Distances de Manhattan et euclidienne\n\nL’exercice compare les deux distances entre des points du plan. Manhattan somme les écarts absolus sur les coordonnées. L’euclidienne prend la racine carrée de la somme des carrés des écarts. La distance de Manhattan est supérieure ou égale à la distance euclidienne."
+    }
+  ],
+  "m2-svm": [
+    {
+      "id": "svm-tp",
+      "aliases": [
+        "svm",
+        "marge",
+        "séparateur"
+      ],
+      "source": "Mathématiques SD 2 · M2DS_MathSD2_tp1.pdf, p. 1–2",
+      "text": "Le TP considère deux classes étiquetées −1 et +1. Le séparateur linéaire est défini par w·x + b = 0. Le problème consiste à séparer les classes en maximisant la marge. Les vecteurs de support se situent sur les bords de cette marge dans le cas linéairement séparable.",
+      "markdown": "### Séparateur à vaste marge\n\nLe TP considère deux classes étiquetées −1 et +1. Le séparateur linéaire est défini par w·x + b = 0. Le problème consiste à séparer les classes en maximisant la marge. Les vecteurs de support se situent sur les bords de cette marge dans le cas linéairement séparable."
+    }
+  ]
+};
+
+export const courseNotes = {...passages, smsau23:[...regularization.smsau23,...passages.smsau23]};

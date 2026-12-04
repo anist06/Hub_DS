@@ -1,3 +1,4 @@
+import { courseNotes } from './course-notes.mjs';
 import { answerCourse } from './course-chat.mjs';
 import { units, orientation } from './dist/master.mjs';
 import assert from 'node:assert/strict';
@@ -26,6 +27,8 @@ assert.equal(orientation.length,4);
 for (const unit of units.filter(unit => unit.support)) {
   const pack = courses.find(course => course.id === unit.practice);
   assert.ok(pack?.cards.length && pack.cards.every(card => card.source));
+  assert.ok(courseNotes[unit.practice]?.length);
+  assert.ok(courseNotes[unit.practice].every(note => !pack.cards.some(card => card.id === note.id)));
 }
 const sqlCourse = courses.find(course => course.id === 'smsau26');
 const ridgeCourse = courses.find(course => course.id === 'smsau23');
@@ -41,15 +44,19 @@ assert.equal(unknownPenalty.mode,'abstention');
 assert.deepEqual(unknownPenalty.sources,[]);
 const question = 'Comment fonctionne une projection des attributs en algèbre relationnelle ?';
 const excerpts = await answerCourse(sqlCourse,question);
-assert.equal(excerpts.mode,'extraits');
-assert.ok(excerpts.sources.some(source => source.id === 'project'));
+assert.equal(excerpts.mode,'fiche');
+assert.deepEqual(excerpts.sources.map(source => source.id),['projection-cm']);
+assert.match(excerpts.markdown,/relation Localisation/);
 assert.equal((await answerCourse(sqlCourse,'astrophysique volcan marées')).mode,'abstention');
 let writes = 0;
 const grounded = await answerCourse(sqlCourse,question,{
-  write:async ({passages,feedback}) => ({
+  write:async ({passages,feedback}) => {
+    assert.ok(passages.every(item => courseNotes.smsau26.some(note => note.id === item.id)));
+    return {
     markdown:'### Projection\nElle conserve les attributs demandés.',
-    citations:[++writes === 1 ? 'une-autre-ue' : (assert.ok(feedback), passages[0].id)],
-  }),
+    citations:[++writes === 1 ? 'project' : (assert.ok(feedback), passages[0].id)],
+    };
+  },
   review:async () => ({status:'accept',feedback:''}),
 });
 assert.equal(grounded.mode,'gemini');

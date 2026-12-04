@@ -41,7 +41,7 @@ export function renderMarkdown(markdown,parent) {
 export function mountNotebook(unit,parent) {
   const section = add('section','',parent,'course-notebook');
   add('h3','Carnet de questions',section);
-  add('p',unit.code + ' · Réponses limitées aux fiches disponibles de cette UE.',section,'source');
+  add('p',unit.code + ' · Réponses limitées aux passages de cours et de TD indexés pour cette UE.',section,'source');
   const log = add('div','',section,'notebook-log');
   const form = add('form','',section,'notebook-cell');
   const label = add('label','Ta question de cours',form);
@@ -77,7 +77,7 @@ export function mountNotebook(unit,parent) {
       output.replaceChildren();
       add('p','Sortie [' + index + '] · ' + (result.mode === 'gemini' ? 'Gemini · réponse relue' :
         result.mode === 'fiche' ? 'Fiche de cours · mode local' :
-          result.mode === 'extraits' ? 'Extraits BM25 · Gemini non configuré' : 'Réponse non établie'),output,'tag');
+          result.mode === 'extraits' ? 'Passages de cours · mode local' : 'Réponse non établie'),output,'tag');
       renderMarkdown(result.markdown,output);
       if (result.sources.length) {
         add('h4','Sources',output);

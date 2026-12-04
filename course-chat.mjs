@@ -12,13 +12,9 @@ function abstain(trace, markdown = 'Je n’ai pas trouvé de passage suffisammen
 }
 
 export async function answerCourse(course, question, {write, review} = {}) {
-  const notes = courseNotes[course.id] ?? [];
+  const corpus = courseNotes[course.id] ?? [];
   const query = ' ' + tokenize(question).join(' ') + ' ';
-  const matched = notes.filter(note => note.aliases.some(alias => query.includes(' ' + tokenize(alias).join(' ') + ' ')));
-  const corpus = [...notes, ...course.cards.map(card => ({
-    id:card.id, source:card.source ?? course.source,
-    text:card.question + ' ' + card.answer, excerpt:card.answer, prompt:card.question,
-  }))];
+  const matched = corpus.filter(note => note.aliases.some(alias => query.includes(' ' + tokenize(alias).join(' ') + ' ')));
   const definition = query.trim().match(/^(?:qu est ce que|c est quoi|que signifie|definis|definition de) (.+)$/);
   const qualifiers = definition?.[1].split(' ').filter(term => term.length > 2 &&
     !['une','des','les','pour','dans','regression','regularisation','methode','technique','modele'].includes(term)) ?? [];
@@ -37,7 +33,7 @@ export async function answerCourse(course, question, {write, review} = {}) {
     hits = hits.filter(hit => hit.score >= hits[0].score * 0.35);
     return {
       mode:'extraits',
-      markdown:'### Extraits à consulter\n\n' + hits.map(item => '- **' + item.prompt + '** ' + item.excerpt).join('\n'),
+      markdown:hits.map(item => item.markdown).join('\n\n'),
       sources:hits.map(({id,source}) => ({id,source})), trace,
     };
   }
@@ -101,7 +97,7 @@ export async function handleCourseChat(req,res) {
     const unit = units.find(item => item.code === input?.unitCode && item.support);
     const course = courses.find(item => item.id === unit?.practice);
     const question = typeof input?.question === 'string' ? input.question.trim() : '';
-    if (!course?.cards.length || question.length < 5 || question.length > 500) return send(400,{error:'Choisis une UE documentée et saisis une question de 5 à 500 caractères.'});
+    if (!courseNotes[course?.id]?.length || question.length < 5 || question.length > 500) return send(400,{error:'Choisis une UE documentée et saisis une question de 5 à 500 caractères.'});
     if (/\b(compensation|rattrapage|inscription|scolarité|alternance|validate?t?ion du semestre|note(s)? administrative(s)?)\b/i.test(question)) {
       return send(200,abstain([],'Cette question relève des modalités administratives. Ce carnet répond aux questions portant sur le contenu pédagogique de l’UE.'));
     }
