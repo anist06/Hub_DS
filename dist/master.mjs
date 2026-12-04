@@ -143,7 +143,8 @@ export const units = [
   {
     "semester": 3,
     "code": "SMSCU67",
-    "title": "Mathématiques de la science des données"
+    "title": "Mathématiques de la science des données",
+    "practice": "m2-svm", "support": "TP SVM · Mathématiques SD 2"
   },
   {
     "semester": 3,

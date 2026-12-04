@@ -278,7 +278,119 @@ export const tracks = [
   {id:'data', title:'Data science'},
 ];
 
+const m2Packs = [
+  {
+    "id": "m2-svm",
+    "track": "math",
+    "title": "SVM et noyaux · Marmin",
+    "source": "Supports M2 fournis",
+    "cards": [
+      {
+        "id": "gamma",
+        "question": "Dans le TP SVM, que change une hausse de γ pour le noyau RBF ?",
+        "answer": "Elle rend l’influence d’un point plus locale.",
+        "options": [
+          "Elle rend l’influence d’un point plus locale.",
+          "Elle augmente la portée de l’influence d’un point.",
+          "Elle transforme le noyau en noyau linéaire."
+        ],
+        "source": "Marmin · TP1 SVM, README partie 3, noyau RBF"
+      },
+      {
+        "id": "scaling",
+        "question": "Sur quelles données le TP SVM ajuste-t-il la standardisation ?",
+        "answer": "Sur l’entraînement uniquement, dans la pipeline.",
+        "options": [
+          "Sur l’entraînement uniquement, dans la pipeline.",
+          "Sur le test uniquement.",
+          "Sur toutes les données avant la séparation."
+        ],
+        "source": "Marmin · TP1 SVM, README partie 3, méthode"
+      }
+    ]
+  },
+  {
+    "id": "m2-decisions",
+    "track": "stats",
+    "title": "Décision et validation · Pudlo",
+    "source": "Supports M2 fournis",
+    "cards": [
+      {
+        "id": "risk",
+        "question": "Le choix d’une prédiction optimale dépend de quel élément ?",
+        "answer": "De la fonction de perte et de la distribution conditionnelle.",
+        "options": [
+          "De la fonction de perte et de la distribution conditionnelle.",
+          "Du nombre de plis seulement.",
+          "De la taille du fichier d’entrée."
+        ],
+        "source": "Pudlo · 01_decision_theory.ipynb, objectifs"
+      },
+      {
+        "id": "validation",
+        "question": "Pourquoi auditer les flux d’information dans une validation ?",
+        "answer": "Une information issue du jeu d’évaluation peut rendre le score trop optimiste.",
+        "options": [
+          "Une information issue du jeu d’évaluation peut rendre le score trop optimiste.",
+          "Une fuite garantit un score plus faible.",
+          "Le choix du découpage ne peut pas affecter le score."
+        ],
+        "source": "Pudlo · 03_generalization_validation.ipynb, mission"
+      }
+    ]
+  },
+  {
+    "id": "m2-missing",
+    "track": "stats",
+    "title": "Données manquantes · Lorenzo",
+    "source": "Supports M2 fournis",
+    "cards": [
+      {
+        "id": "impute",
+        "question": "Quelles incertitudes l’imputation multiple représente-t-elle dans le TP4 ?",
+        "answer": "L’incertitude sur la covariance et celle des valeurs manquantes conditionnellement à cette covariance.",
+        "options": [
+          "L’incertitude sur la covariance et celle des valeurs manquantes conditionnellement à cette covariance.",
+          "Uniquement l’incertitude sur les lignes entièrement observées.",
+          "Uniquement l’incertitude sur le nombre de variables."
+        ],
+        "source": "Lorenzo · corrigé TP4, imputation propre"
+      }
+    ]
+  },
+  {
+    "id": "m2-ddpm",
+    "track": "data",
+    "title": "Diffusion DDPM · Richard",
+    "source": "Supports M2 fournis",
+    "cards": [
+      {
+        "id": "schedule",
+        "question": "Quel est le rôle du calendrier de bruit dans le TP DDPM ?",
+        "answer": "Fixer la quantité de bruit ajoutée à chaque étape du processus direct.",
+        "options": [
+          "Fixer la quantité de bruit ajoutée à chaque étape du processus direct.",
+          "Déterminer les étiquettes des gaussiennes.",
+          "Choisir la proportion d’exemples de validation."
+        ],
+        "source": "Richard · ddpm.ipynb, partie 2"
+      },
+      {
+        "id": "labels",
+        "question": "Comment le TP DDPM utilise-t-il les étiquettes des composantes ?",
+        "answer": "Pour la visualisation, tandis que le modèle s’entraîne sur les coordonnées seules.",
+        "options": [
+          "Pour la visualisation, tandis que le modèle s’entraîne sur les coordonnées seules.",
+          "Comme cible du DDPM à chaque étape.",
+          "Pour exclure une des quatre composantes."
+        ],
+        "source": "Richard · ddpm.ipynb, question 1"
+      }
+    ]
+  }
+];
 export const courses = [
   ...masterSubjects,
+  ...m2Packs,
   ...llmModules.map(module => ({...module, track:'data', subject:'LLM & Data Science'})),
 ];

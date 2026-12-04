@@ -9,6 +9,8 @@ let mode = 'card';
 let queue;
 let index;
 let remediation;
+let sessionCorrect;
+let sessionXp;
 
 function node(tag, value, parent, className) {
   const element = document.createElement(tag);
@@ -30,11 +32,19 @@ function start(activity) {
   queue = nextCards(course, progress);
   index = 0;
   remediation = false;
+  sessionCorrect = 0;
+  sessionXp = 0;
   byId('status').textContent = '';
   render();
 }
 
 function navigation() {
+  const total = courses.reduce((sum,item) => sum + xp(progress,item.id),0);
+  byId('level').textContent = 1 + Math.floor(total / 100);
+  byId('total-xp').textContent = total + ' XP';
+  byId('review-count').textContent = Object.values(progress.cards).filter(card => !card.correct).length;
+  byId('level-progress').value = total % 100;
+  byId('level-label').textContent = (100 - total % 100) + ' XP avant le prochain niveau';
   const disciplines = byId('tracks');
   for (const [position, track] of tracks.entries()) {
     let entry = disciplines.children[position];
@@ -71,6 +81,8 @@ function navigation() {
 function save(card, activity, correct) {
   const result = record(progress,course.id,card.id,activity,correct);
   progress = result.state;
+  sessionCorrect += Number(correct);
+  sessionXp += result.gained;
   let status = result.gained ? '+' + result.gained + ' XP' : correct ? 'Révision enregistrée' : 'Notion à retravailler';
   try { localStorage.setItem('hub-revision-v1',JSON.stringify(progress)); }
   catch { status += ' · progression disponible pour cette session'; }
@@ -80,11 +92,15 @@ function save(card, activity, correct) {
 
 function render(focus = false) {
   navigation();
+  byId('session-progress').max = queue.length || 1;
+  byId('session-progress').value = index;
+  byId('session-label').textContent = 'Objectif de séance · ' + index + ' / ' + queue.length;
   const panel = byId('study');
   panel.replaceChildren();
   const card = queue[index];
   if (!card) {
     node('h3','Session terminée',panel);
+    node('p',sessionCorrect + ' / ' + queue.length + ' réussites · +' + sessionXp + ' XP',panel);
     button('Nouvelle session',panel,() => start(mode),true).focus();
     return;
   }
@@ -95,7 +111,7 @@ function render(focus = false) {
   const next = () => { index++; remediation = false; render(true); };
   const reveal = () => {
     node('p',card.answer,panel);
-    node('p',course.week ? 'Support du cours · ' + course.source : course.source,panel,'source');
+    node('p',card.source ?? (course.week ? 'Support du cours · ' + course.source : course.source),panel,'source');
   };
   if (remediation) {
     reveal();
@@ -119,9 +135,13 @@ function render(focus = false) {
   }
   const choices = node('div','',panel,'choices');
   for (const option of options) {
-    button(option,choices,() => {
+    button(option,choices,event => {
       for (const item of choices.children) item.disabled = true;
       const correct = option === card.answer;
+      choices.querySelectorAll('button').forEach(item => {
+        if (item.textContent === card.answer) item.classList.add('correct');
+      });
+      if (!correct) event.currentTarget.classList.add('incorrect');
       save(card,'quiz',correct);
       if (correct) {
         reveal();

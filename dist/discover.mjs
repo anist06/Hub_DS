@@ -43,7 +43,7 @@ export function initDiscovery(openPractice) {
     add('p',[unit.code,'S' + unit.semester,unit.ects && unit.ects + ' ECTS',unit.optional && 'Option'].filter(Boolean).join(' · '),details);
     link('Consulter la maquette AMU',programme.source,details);
     if (unit.practice) {
-      add('p','Des cartes de démonstration sont disponibles sur une notion liée.',details);
+      add('p',unit.support ? 'Support partiel · ' + unit.support : 'Des cartes de démonstration sont disponibles sur une notion liée.',details);
       const action = add('button','Ouvrir les cartes associées',details);
       action.onclick = () => { view(false); openPractice(unit.practice); };
     } else {
