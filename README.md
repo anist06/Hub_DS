@@ -30,3 +30,7 @@ Démo de six minutes : choisir RAG, rater BM25, ouvrir la carte de remédiation,
 ## Ajouter une UE au catalogue
 
 Dans `dist/knowledge.mjs`, ajouter une matière avec un identifiant stable, une discipline, une référence de support et des cartes aux identifiants uniques. Conserver les identifiants publiés pour préserver l'XP et les échéances. Les nouvelles cartes hors LLM sont des exemples originaux de démonstration. Associer chaque fiche au support validé par l'équipe pédagogique avant diffusion.
+
+## Visiter le master
+
+La visite libre conserve les révisions par domaine. La visite ciblée affiche les UE du parcours Data Science 2026–2027 par semestre, avec leurs codes et les ECTS disponibles. Le panneau orientation couvre le stage, l’alternance, le doctorat et les débouchés. Voir [les sources et les supports manquants](docs/sources-master.md).

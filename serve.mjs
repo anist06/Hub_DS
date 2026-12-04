@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 
 const files = new Map([
   ['/', ['index.html','text/html']], ['/style.css',['style.css','text/css']],
-  ...['app','engine','knowledge'].map(name => ['/' + name + '.mjs',[name + '.mjs','text/javascript']]),
+  ...['app','engine','knowledge','master','discover'].map(name => ['/' + name + '.mjs',[name + '.mjs','text/javascript']]),
 ]);
 
 createServer(async (req,res) => {

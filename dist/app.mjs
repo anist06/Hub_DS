@@ -1,3 +1,4 @@
+import { initDiscovery } from './discover.mjs';
 import { courses, tracks } from './knowledge.mjs';
 import { nextCards, readProgress, record, xp } from './engine.mjs';
 
@@ -134,4 +135,5 @@ function render(focus = false) {
 }
 byId('cards').onclick = () => start('card');
 byId('quiz').onclick = () => start('quiz');
+initDiscovery(practice => { course = courses.find(item => item.id === practice); start(mode); byId('course-title').tabIndex = -1; byId('course-title').focus(); });
 start(mode);

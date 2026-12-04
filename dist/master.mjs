@@ -1,0 +1,221 @@
+export const programme = {
+  source: 'https://formations.univ-amu.fr/fr/all/5SMS/PRSMS5C2?ens=1',
+  year: '2026–2027',
+  title: 'Mathématiques appliquées, statistique · Data science',
+  campus: 'Marseille Saint-Charles',
+  ects: 120,
+  layout: 'En M1, des enseignements communs et des UE de parcours. En M2, des enseignements spécialisés. Chaque semestre vaut 30 ECTS.',
+};
+
+export const units = [
+  {
+    "semester": 1,
+    "code": "SMSAU23",
+    "title": "Modèle linéaire",
+    "ects": 3
+  },
+  {
+    "semester": 1,
+    "code": "SMSAU24",
+    "title": "Données : manipulation et visualisation",
+    "ects": 3
+  },
+  {
+    "semester": 1,
+    "code": "SMSAU25",
+    "title": "Projet intégré"
+  },
+  {
+    "semester": 1,
+    "code": "SMSAU26",
+    "title": "Base de données SQL et algèbre relationelle",
+    "ects": 3,
+    "practice": "sql"
+  },
+  {
+    "semester": 1,
+    "code": "SMSAU20",
+    "title": "Applied mathematics",
+    "ects": 6,
+    "practice": "linear"
+  },
+  {
+    "semester": 1,
+    "code": "SMSAU21",
+    "title": "Statistics",
+    "ects": 6,
+    "practice": "prob"
+  },
+  {
+    "semester": 1,
+    "code": "SMSAU27",
+    "title": "Science des données",
+    "ects": 2
+  },
+  {
+    "semester": 1,
+    "code": "SMSAU28",
+    "title": "Anglais 1"
+  },
+  {
+    "semester": 1,
+    "code": "SMSAU29",
+    "title": "Professionnalisation 1"
+  },
+  {
+    "semester": 2,
+    "code": "SMSBU30",
+    "title": "Computational statistics",
+    "ects": 3
+  },
+  {
+    "semester": 2,
+    "code": "SMSBU31",
+    "title": "Apprentissage statistique et réseau de neurones",
+    "ects": 3,
+    "practice": "ml"
+  },
+  {
+    "semester": 2,
+    "code": "SMSBU32",
+    "title": "Classification",
+    "ects": 3
+  },
+  {
+    "semester": 2,
+    "code": "SMSBU33",
+    "title": "Travail encadré de recherche"
+  },
+  {
+    "semester": 2,
+    "code": "SMSBU27",
+    "title": "Optimization",
+    "practice": "optim",
+    "optional": true
+  },
+  {
+    "semester": 2,
+    "code": "SMSBU28",
+    "title": "Markov chains and stochatic models",
+    "ects": 3,
+    "optional": true
+  },
+  {
+    "semester": 2,
+    "code": "SMSBU29",
+    "title": "Mathematical statistics",
+    "practice": "inference",
+    "optional": true
+  },
+  {
+    "semester": 2,
+    "code": "SMSBU34",
+    "title": "Statistique textuelle",
+    "ects": 3,
+    "optional": true
+  },
+  {
+    "semester": 2,
+    "code": "SMSBU35",
+    "title": "Anglais 2"
+  },
+  {
+    "semester": 2,
+    "code": "SMSBU36",
+    "title": "Professionnalisation 2"
+  },
+  {
+    "semester": 2,
+    "code": "SMSBU37",
+    "title": "Stage"
+  },
+  {
+    "semester": 3,
+    "code": "SMSCU65",
+    "title": "Informatique de la science des données"
+  },
+  {
+    "semester": 3,
+    "code": "SMSCU66",
+    "title": "Mener un projet scientifique en science des données",
+    "ects": 6
+  },
+  {
+    "semester": 3,
+    "code": "SMSCU67",
+    "title": "Mathématiques de la science des données"
+  },
+  {
+    "semester": 3,
+    "code": "SMSCU68",
+    "title": "Statistique de la science des données"
+  },
+  {
+    "semester": 3,
+    "code": "SMSCU69",
+    "title": "Monde professionnel de la science des données",
+    "ects": 3
+  },
+  {
+    "semester": 3,
+    "code": "SMSCU70",
+    "title": "Anglais 3"
+  },
+  {
+    "semester": 4,
+    "code": "SMSDU24",
+    "title": "Renfort statistique 1",
+    "ects": 3,
+    "optional": true
+  },
+  {
+    "semester": 4,
+    "code": "SMSDU25",
+    "title": "Renfort statistique 2",
+    "ects": 3,
+    "optional": true
+  },
+  {
+    "semester": 4,
+    "code": "SMSDU26",
+    "title": "Renfort informatique 1",
+    "optional": true
+  },
+  {
+    "semester": 4,
+    "code": "SMSDU27",
+    "title": "Renfort informatique 2",
+    "ects": 3,
+    "optional": true
+  },
+  {
+    "semester": 4,
+    "code": "SMSDU28",
+    "title": "Renfort signal-image 1",
+    "ects": 3,
+    "optional": true
+  },
+  {
+    "semester": 4,
+    "code": "SMSDU29",
+    "title": "Renfort signal-image 2",
+    "ects": 3,
+    "optional": true
+  },
+  {
+    "semester": 4,
+    "code": "SMSDU30",
+    "title": "Stage ou alternance"
+  }
+];
+
+export const orientation = [
+  { title: 'Stage', text: 'La maquette annonce deux mois en M1 et quatre à six mois en M2 pour le stage. Le S4 prévoit un choix entre stage et alternance. Confirmer les dates et la durée de votre promotion avec le secrétariat.',
+    source: programme.source },
+  { title: 'Alternance', text: 'Le parcours Data Science prévoit l’apprentissage et le contrat de professionnalisation en M2. Demandez le calendrier de votre promotion au secrétariat avant de vous engager.',
+    source: 'https://sciences.univ-amu.fr/fr/formation/masters/master-mathematiques-appliquees-statistique/parcours-data-sciences' },
+  { title: 'Thèse', text: 'L’ED 184 présente les conditions pour poursuivre en mathématiques ou en informatique. Identifiez un sujet, une direction et un financement, puis contactez l’école doctorale. L’I2M et le LIS sont deux points d’entrée.',
+    source: 'https://ecole-doctorale-184.univ-amu.fr/fr/futur-doctorant/admission-requirements' },
+  { title: 'Débouchés', text: 'AMU cite notamment data scientist, data analyst, ingénieur des données et ingénieur en traitement du signal ou de l’image.',
+    source: programme.source },
+];
