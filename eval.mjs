@@ -33,6 +33,12 @@ const ridge = await answerCourse(ridgeCourse,"qu'est ce que la régression ridge
 assert.equal(ridge.mode,'fiche');
 assert.deepEqual(ridge.sources.map(source => source.id),['ridge-definition']);
 assert.match(ridge.markdown,/carrés des coefficients/);
+const lasso = await answerCourse(ridgeCourse,"qu'est-ce que la régularisation lasso?");
+assert.deepEqual(lasso.sources.map(source => source.id),['lasso-definition']);
+assert.match(lasso.markdown,/valeurs absolues/);
+const unknownPenalty = await answerCourse(ridgeCourse,"qu'est-ce que la régularisation elastic net?");
+assert.equal(unknownPenalty.mode,'abstention');
+assert.deepEqual(unknownPenalty.sources,[]);
 const question = 'Comment fonctionne une projection des attributs en algèbre relationnelle ?';
 const excerpts = await answerCourse(sqlCourse,question);
 assert.equal(excerpts.mode,'extraits');

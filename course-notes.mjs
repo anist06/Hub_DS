@@ -11,5 +11,17 @@ export const courseNotes = {
       '- **λ augmente** : les coefficients de pente sont davantage ramenés vers zéro.',
       'Cette pénalité peut rendre les estimations plus stables quand les variables explicatives sont fortement corrélées.',
     ].join('\n\n'),
+  },{
+    id:'lasso-definition',
+    aliases:['lasso','regression lasso','regularisation lasso'],
+    source:'Supports M1 · Modèle linéaire · Chapitre 3, p. 35, 37 et 41 du PDF',
+    text:'Le lasso ajoute aux moindres carrés une pénalité L1 proportionnelle à la somme des valeurs absolues des coefficients de pente. Une pénalité suffisante peut rendre certains coefficients exactement nuls, ce qui sélectionne les variables. Ridge utilise une pénalité quadratique L2.',
+    markdown:[
+      '### Qu’est-ce que la régularisation lasso ?',
+      'Le **lasso** ajuste un modèle linéaire en minimisant la **somme des carrés des résidus** plus **λ fois la somme des valeurs absolues des coefficients de pente**. Cette pénalité est appelée **L1**.',
+      '- **λ = 0** : on retrouve les moindres carrés ordinaires.',
+      '- **λ augmente** : certains coefficients peuvent devenir exactement nuls. Le lasso peut donc sélectionner les variables.',
+      'Dans le cours, **ridge** utilise la somme des carrés des coefficients (**L2**), tandis que le **lasso** utilise la somme de leurs valeurs absolues (**L1**).',
+    ].join('\n\n'),
   }],
 };

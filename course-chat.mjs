@@ -19,7 +19,13 @@ export async function answerCourse(course, question, {write, review} = {}) {
     id:card.id, source:card.source ?? course.source,
     text:card.question + ' ' + card.answer, excerpt:card.answer, prompt:card.question,
   }))];
-  const ranked = rankPassages(corpus,question);
+  const definition = query.trim().match(/^(?:qu est ce que|c est quoi|que signifie|definis|definition de) (.+)$/);
+  const qualifiers = definition?.[1].split(' ').filter(term => term.length > 2 &&
+    !['une','des','les','pour','dans','regression','regularisation','methode','technique','modele'].includes(term)) ?? [];
+  const ranked = rankPassages(corpus,question).filter(passage => {
+    const terms = new Set(tokenize(passage.text));
+    return qualifiers.every(term => terms.has(term));
+  });
   let hits = [...matched, ...ranked.filter(hit => !matched.some(note => note.id === hit.id))].slice(0,4);
   const trace = [{action:'recherche BM25',passages:hits.map(({id}) => id)}];
   if (!hits.length) return abstain(trace);
