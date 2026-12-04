@@ -10,4 +10,4 @@ Hypothèse de travail issue du dépôt de cours. Master Mathématiques appliqué
 
 ## Supports à récupérer
 
-La maquette identifie une UE et sa place dans le diplôme. Pour produire des questions fidèles à son contenu, récupérer le syllabus ou le plan, les slides de cours, les TD/TP et leurs corrigés lorsque leur usage est autorisé. Nommer chaque dossier par code UE et année. Les cinq modules LLM existants restent des ressources thématiques car leur rattachement à une UE précise de la maquette n’a pas été confirmé.
+La maquette identifie une UE et sa place dans le diplôme. Pour produire des questions fidèles à son contenu, récupérer le syllabus ou le plan, les slides de cours, les TD/TP et leurs corrigés lorsque leur usage est autorisé. Nommer chaque dossier par code UE et année. Le cours LLM est rattaché à SMSCU66 et les supports de simulation à SMSDU27. Les modules M2 et leurs références figurent dans inventaire-m2.md.

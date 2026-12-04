@@ -17,6 +17,25 @@ const m1Supports = {
   SMSBU28: {practice:'smsbu28', support:'TD1.pdf'},
   SMSBU32: {practice:'smsbu32', support:'fiche1.pdf'},
 };
+const m2Supports = {
+  SMSCU66: {practice:'m2-llm-project', support:'Large Language Models in Data Science · semaines 1 à 6'},
+  SMSCU67: {chooseModule:true},
+  SMSCU68: {chooseModule:true},
+  SMSCU69: {practice:'m2-journal', support:'Journal club · How to Define and Execute Your Data and AI Strategy'},
+  SMSDU27: {practice:'m2-simulation', support:'Stochastic Modeling and Simulation for Data Science · six séances'},
+};
+
+const m2Modules = {
+  SMSCU67: [
+    {code:'SMSC56A', title:'Mathématiques de la science des données 1', practice:'m2-ddpm', support:'Cours et TP sur les modèles de diffusion DDPM'},
+    {code:'SMSC67A', title:'Mathématiques de la science des données 2', practice:'m2-svm', support:'Optimisation sous contraintes et TP SVM'},
+  ],
+  SMSCU68: [
+    {code:'SMSC57A', title:'Statistique de la science des données 1', practice:'m2-decisions', support:'Décision, validation, arbres, forêts et calibration'},
+    {code:'SMSC68A', title:'Statistique de la science des données 2', practice:'m2-missing', support:'Données manquantes, modèle gaussien et imputation'},
+  ],
+};
+
 export const units = [
   {
     "semester": 1,
@@ -218,7 +237,10 @@ export const units = [
     "code": "SMSDU30",
     "title": "Stage ou alternance"
   }
-].map(unit => ({...unit, ...m1Supports[unit.code]}));
+].flatMap(unit => [
+  {...unit, ...m1Supports[unit.code], ...m2Supports[unit.code]},
+  ...(m2Modules[unit.code] ?? []).map(module => ({semester:unit.semester,parent:unit.code,...module})),
+]);
 
 export const orientation = [
   { title: 'Stage', text: 'La maquette annonce deux mois en M1 et quatre à six mois en M2 pour le stage. Le S4 prévoit un choix entre stage et alternance. Confirmer les dates et la durée de votre promotion avec le secrétariat.',

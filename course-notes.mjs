@@ -211,7 +211,166 @@ function kkt(source, application) {
   };
 }
 
+const newM2Notes = {
+  "m2-ddpm": [
+    {
+      "id": "ddpm-direct",
+      "aliases": [
+        "ddpm",
+        "processus direct",
+        "calendrier de bruit"
+      ],
+      "source": "DDPM · ddpm.ipynb, partie 2",
+      "text": "Le calendrier βₜ fixe la quantité de bruit ajoutée à chaque étape. Le notebook définit αₜ = 1 − βₜ et ᾱₜ comme le produit des α entre 1 et t. Lorsque chaque α est inférieur à 1, ce produit diminue avec les étapes.",
+      "markdown": "### Processus direct DDPM\n\nLe calendrier βₜ fixe la quantité de bruit ajoutée à chaque étape. Le notebook définit αₜ = 1 − βₜ et ᾱₜ comme le produit des α entre 1 et t. Lorsque chaque α est inférieur à 1, ce produit diminue avec les étapes."
+    },
+    {
+      "id": "ddpm-data",
+      "aliases": [
+        "gaussiennes",
+        "composantes",
+        "étiquettes"
+      ],
+      "source": "DDPM · ddpm.ipynb, question 1",
+      "text": "Le jeu synthétique est un mélange de quatre gaussiennes bidimensionnelles. Les étiquettes des composantes servent à colorer la figure. Le modèle apprend à partir des coordonnées des points.",
+      "markdown": "### Jeu de données du TP\n\nLe jeu synthétique est un mélange de quatre gaussiennes bidimensionnelles. Les étiquettes des composantes servent à colorer la figure. Le modèle apprend à partir des coordonnées des points."
+    }
+  ],
+  "m2-decisions": [
+    {
+      "id": "decision-loss",
+      "aliases": [
+        "risque conditionnel",
+        "décision de bayes",
+        "fonction de perte"
+      ],
+      "source": "01_decision_theory.ipynb · objectifs et exercice sur le risque conditionnel",
+      "text": "La fonction de perte définit la quantité à minimiser. On choisit une action qui minimise l’espérance de la perte sachant l’entrée. Les pertes absolue et quadratique peuvent conduire à des décisions différentes.",
+      "markdown": "### Décision de Bayes\n\nLa fonction de perte définit la quantité à minimiser. On choisit une action qui minimise l’espérance de la perte sachant l’entrée. Les pertes absolue et quadratique peuvent conduire à des décisions différentes."
+    },
+    {
+      "id": "validation-leak",
+      "aliases": [
+        "fuite",
+        "validation croisée",
+        "standardisation"
+      ],
+      "source": "03_generalization_validation.ipynb · audit du pipeline",
+      "text": "Toute transformation apprise doit être ajustée à l’intérieur de chaque pli d’entraînement. Sélectionner des variables avec toutes les étiquettes avant de séparer les plis mélange les rôles d’entraînement et de validation. Consulter le test pour choisir le modèle lui retire son rôle d’évaluation indépendante.",
+      "markdown": "### Fuite d’information en validation\n\nToute transformation apprise doit être ajustée à l’intérieur de chaque pli d’entraînement. Sélectionner des variables avec toutes les étiquettes avant de séparer les plis mélange les rôles d’entraînement et de validation. Consulter le test pour choisir le modèle lui retire son rôle d’évaluation indépendante."
+    }
+  ],
+  "m2-missing": [
+    {
+      "id": "imputation-proper",
+      "aliases": [
+        "imputation multiple",
+        "imputation propre",
+        "covariance"
+      ],
+      "source": "TP4 gaussien · corrigé TeX, section « Valeurs manquantes et imputation propre »",
+      "text": "Le TP suppose une moyenne nulle connue et une covariance commune. Une imputation multiple propre doit refléter l’incertitude sur cette covariance et l’incertitude résiduelle des valeurs manquantes une fois la covariance fixée. Une imputation déterministe à la moyenne ne représente pas ce second terme.",
+      "markdown": "### Imputation multiple propre\n\nLe TP suppose une moyenne nulle connue et une covariance commune. Une imputation multiple propre doit refléter l’incertitude sur cette covariance et l’incertitude résiduelle des valeurs manquantes une fois la covariance fixée. Une imputation déterministe à la moyenne ne représente pas ce second terme."
+    }
+  ],
+  "m2-llm-project": [
+    {
+      "id": "llm-tokens",
+      "aliases": [
+        "tokenisation",
+        "embeddings",
+        "fenêtre de contexte"
+      ],
+      "source": "Large Language Models in Data Science · semaines 1 et 2",
+      "text": "Le tokenizer découpe un texte en tokens qui peuvent être des parties de mots. Les modèles manipulent des représentations de ces tokens. Le découpage influe sur le nombre de tokens à traiter et la fenêtre de contexte impose une limite.",
+      "markdown": "### Tokens et représentations\n\nLe tokenizer découpe un texte en tokens qui peuvent être des parties de mots. Les modèles manipulent des représentations de ces tokens. Le découpage influe sur le nombre de tokens à traiter et la fenêtre de contexte impose une limite."
+    },
+    {
+      "id": "llm-rag",
+      "aliases": [
+        "rag",
+        "retrieval",
+        "baseline",
+        "relecteur"
+      ],
+      "source": "Large Language Models in Data Science · TP 3, 5 et consignes du hackathon",
+      "text": "Le workflow récupère des passages, rédige avec ce contexte puis fait relire le résultat. Un retour peut déclencher une correction ou une recherche complémentaire. Si la preuve reste absente ou que le budget est épuisé, la boucle s’arrête. Pour l’évaluation, comparer sur les mêmes cas la qualité, le temps total et le coût disponible.",
+      "markdown": "### RAG et boucle de révision\n\nLe workflow récupère des passages, rédige avec ce contexte puis fait relire le résultat. Un retour peut déclencher une correction ou une recherche complémentaire. Si la preuve reste absente ou que le budget est épuisé, la boucle s’arrête. Pour l’évaluation, comparer sur les mêmes cas la qualité, le temps total et le coût disponible."
+    },
+    {
+      "id": "llm-eval",
+      "aliases": [
+        "classification",
+        "rappel",
+        "jeu de test"
+      ],
+      "source": "Large Language Models in Data Science · TP 4, classification et évaluation",
+      "text": "Le TP compare plusieurs approches de classification d’intention, dont des règles, des embeddings et un modèle sollicité par prompt. Les exemples utilisés pour améliorer les règles doivent rester séparés du jeu de test. Le rappel mesure la proportion de vrais exemples de la classe détectés.",
+      "markdown": "### Évaluation de classification\n\nLe TP compare plusieurs approches de classification d’intention, dont des règles, des embeddings et un modèle sollicité par prompt. Les exemples utilisés pour améliorer les règles doivent rester séparés du jeu de test. Le rappel mesure la proportion de vrais exemples de la classe détectés."
+    }
+  ],
+  "m2-journal": [
+    {
+      "id": "strategy-goals",
+      "aliases": [
+        "stratégie data",
+        "objectifs métier",
+        "cas d usage"
+      ],
+      "source": "Kruhse-Lehtonen et Hofmann, How to Define and Execute Your Data and AI Strategy · p. 5–6 du PDF (CC BY 4.0)",
+      "text": "L’article propose de partir des priorités métier, puis de repérer des cas d’usage data ou IA qui y contribuent. Il distingue l’amélioration de l’activité existante et la recherche de nouvelles opportunités fondées sur les données.",
+      "markdown": "### Partir des priorités métier\n\nL’article propose de partir des priorités métier, puis de repérer des cas d’usage data ou IA qui y contribuent. Il distingue l’amélioration de l’activité existante et la recherche de nouvelles opportunités fondées sur les données."
+    },
+    {
+      "id": "strategy-roles",
+      "aliases": [
+        "data scientist",
+        "gouvernance",
+        "centre d expertise"
+      ],
+      "source": "Kruhse-Lehtonen et Hofmann, How to Define and Execute Your Data and AI Strategy · p. 9–11 du PDF (CC BY 4.0)",
+      "text": "L’article décrit des rôles complémentaires en ingénierie, architecture, plateformes et analyse. Un centre d’expertise peut rester chargé de sujets transversaux comme la qualité, les standards et la gouvernance, même lorsque les usages se diffusent dans les équipes.",
+      "markdown": "### Rôles et gouvernance\n\nL’article décrit des rôles complémentaires en ingénierie, architecture, plateformes et analyse. Un centre d’expertise peut rester chargé de sujets transversaux comme la qualité, les standards et la gouvernance, même lorsque les usages se diffusent dans les équipes."
+    }
+  ],
+  "m2-simulation": [
+    {
+      "id": "sim-poisson",
+      "aliases": [
+        "poisson",
+        "taux d arrivée",
+        "arrivées"
+      ],
+      "source": "Stochastic Modeling and Simulation for Data Science · séance 1, diapositives « Poisson process »",
+      "text": "Avec un taux constant r, le nombre d’arrivées sur un intervalle de durée t suit une loi de Poisson de paramètre rt. Le processus homogène suppose aussi des comptages indépendants sur des intervalles disjoints.",
+      "markdown": "### Arrivées et processus de Poisson\n\nAvec un taux constant r, le nombre d’arrivées sur un intervalle de durée t suit une loi de Poisson de paramètre rt. Le processus homogène suppose aussi des comptages indépendants sur des intervalles disjoints."
+    },
+    {
+      "id": "sim-paired",
+      "aliases": [
+        "simulation appariée",
+        "appariement",
+        "erreur standard"
+      ],
+      "source": "Stochastic Modeling and Simulation for Data Science · séance 3, « One repetition produces one paired difference »",
+      "text": "Dans chaque réplication, les deux effectifs sont comparés sur les mêmes arrivées et les mêmes services. On calcule une différence par matinée simulée. L’erreur standard de l’effet moyen se calcule sur ces différences entre scénarios.",
+      "markdown": "### Comparer deux effectifs par appariement\n\nDans chaque réplication, les deux effectifs sont comparés sur les mêmes arrivées et les mêmes services. On calcule une différence par matinée simulée. L’erreur standard de l’effet moyen se calcule sur ces différences entre scénarios."
+    },
+    {
+      "id": "sim-holdout",
+      "aliases": [
+        "validation",
+        "décembre",
+        "novembre"
+      ],
+      "source": "Stochastic Modeling and Simulation for Data Science · README, tableaux de bord de la séance 6",
+      "text": "Le cours ajuste les entrées sur les premières semaines de novembre, compare les hypothèses sur la suite du mois, puis évalue le modèle figé sur les données de décembre. Ce découpage permet de séparer choix de modèle et contrôle final.",
+      "markdown": "### Validation du modèle sur une période séparée\n\nLe cours ajuste les entrées sur les premières semaines de novembre, compare les hypothèses sur la suite du mois, puis évalue le modèle figé sur les données de décembre. Ce découpage permet de séparer choix de modèle et contrôle final."
+    }
+  ]
+};
 export const courseNotes = {
+  ...newM2Notes,
   ...passages,
   smsau23:[...regularization.smsau23,...passages.smsau23],
   smsbu28:[...passages.smsbu28,{
