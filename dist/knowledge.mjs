@@ -576,9 +576,239 @@ const m1Packs = [
     ]
   }
 ];
+const sqlQuiz = [
+  {
+    "id": "selection-predicate",
+    "difficulty": 1,
+    "question": "Quel opérateur permet de conserver seulement les lignes dont la ville vaut Marseille ?",
+    "answer": "La sélection.",
+    "options": [
+      "La sélection.",
+      "La projection.",
+      "Le produit cartésien."
+    ],
+    "source": "Exercice original · SQL et algèbre relationnelle · sélection, projection et jointure"
+  },
+  {
+    "id": "row-column",
+    "difficulty": 1,
+    "question": "Que change une projection sur le schéma résultat ?",
+    "answer": "Elle conserve seulement les attributs demandés.",
+    "options": [
+      "Elle conserve seulement les attributs demandés.",
+      "Elle ajoute un attribut pour chaque tuple.",
+      "Elle conserve une ligne par valeur de clé primaire dans tous les cas."
+    ],
+    "source": "Exercice original · SQL et algèbre relationnelle · sélection, projection et jointure"
+  },
+  {
+    "id": "join-role",
+    "difficulty": 1,
+    "question": "À quoi sert le prédicat d’une jointure entre deux tables ?",
+    "answer": "À préciser quelles lignes des deux tables peuvent être associées.",
+    "options": [
+      "À préciser quelles lignes des deux tables peuvent être associées.",
+      "À fixer le nombre maximal de colonnes projetées.",
+      "À définir l’ordre d’affichage des lignes."
+    ],
+    "source": "Exercice original · SQL et algèbre relationnelle · sélection, projection et jointure"
+  },
+  {
+    "id": "cart-size",
+    "difficulty": 1,
+    "question": "Si R a 3 lignes et S en a 4, combien leur produit cartésien contient-il de paires ?",
+    "answer": "12",
+    "options": [
+      "12",
+      "7",
+      "4"
+    ],
+    "source": "Exercice original · SQL et algèbre relationnelle · sélection, projection et jointure"
+  },
+  {
+    "id": "inner-keeps",
+    "difficulty": 1,
+    "question": "Une jointure interne entre deux tables conserve quelles paires ?",
+    "answer": "Celles qui satisfont le prédicat de jointure.",
+    "options": [
+      "Celles qui satisfont le prédicat de jointure.",
+      "Toutes les paires possibles.",
+      "Les lignes gauches sans correspondance uniquement."
+    ],
+    "source": "Exercice original · SQL et algèbre relationnelle · sélection, projection et jointure"
+  },
+  {
+    "id": "names-filter",
+    "difficulty": 2,
+    "question": "Dans SQL, quelle requête retourne uniquement le nom des étudiants de M1 ?",
+    "answer": "SELECT nom FROM etudiants WHERE niveau = 'M1'",
+    "options": [
+      "SELECT nom FROM etudiants WHERE niveau = 'M1'",
+      "SELECT niveau FROM etudiants WHERE nom = 'M1'",
+      "SELECT nom FROM etudiants GROUP BY niveau"
+    ],
+    "source": "Exercice original · SQL et algèbre relationnelle · sélection, projection et jointure"
+  },
+  {
+    "id": "join-on",
+    "difficulty": 2,
+    "question": "Une commande porte client_id et un client porte id. Quel prédicat associe chaque commande à son client ?",
+    "answer": "commandes.client_id = clients.id",
+    "options": [
+      "commandes.client_id = clients.id",
+      "commandes.id = clients.id",
+      "commandes.client_id IS NULL"
+    ],
+    "source": "Exercice original · SQL et algèbre relationnelle · sélection, projection et jointure"
+  },
+  {
+    "id": "left-zero",
+    "difficulty": 2,
+    "question": "Pour garder les clients sans commande dans le résultat, quelle jointure partant des clients choisir ?",
+    "answer": "LEFT JOIN commandes",
+    "options": [
+      "LEFT JOIN commandes",
+      "INNER JOIN commandes",
+      "CROSS JOIN commandes"
+    ],
+    "source": "Exercice original · SQL et algèbre relationnelle · sélection, projection et jointure"
+  },
+  {
+    "id": "multi-match",
+    "difficulty": 2,
+    "question": "Une ligne client correspond à trois lignes commandes. Combien de paires une jointure interne produit-elle pour ce client ?",
+    "answer": "3",
+    "options": [
+      "3",
+      "1",
+      "0"
+    ],
+    "source": "Exercice original · SQL et algèbre relationnelle · sélection, projection et jointure"
+  },
+  {
+    "id": "sql-dedup",
+    "difficulty": 2,
+    "question": "Quelle expression SQL retourne les villes en supprimant les doublons ?",
+    "answer": "SELECT DISTINCT ville FROM clients",
+    "options": [
+      "SELECT DISTINCT ville FROM clients",
+      "SELECT ville FROM clients ORDER BY ville",
+      "SELECT ville FROM clients WHERE ville IS NOT NULL"
+    ],
+    "source": "Exercice original · SQL et algèbre relationnelle · sélection, projection et jointure"
+  },
+  {
+    "id": "where-both",
+    "difficulty": 2,
+    "question": "Quel prédicat sélectionne les commandes payées de plus de 100 euros ?",
+    "answer": "statut = 'payée' AND montant > 100",
+    "options": [
+      "statut = 'payée' AND montant > 100",
+      "statut = 'payée' OR montant > 100",
+      "statut = 'payée' AND montant >= 100"
+    ],
+    "source": "Exercice original · SQL et algèbre relationnelle · sélection, projection et jointure"
+  },
+  {
+    "id": "left-count",
+    "difficulty": 2,
+    "question": "Combien de lignes donne un LEFT JOIN pour un client sans commande, avant tout filtrage ?",
+    "answer": "1 ligne, avec les colonnes de commande à NULL.",
+    "options": [
+      "1 ligne, avec les colonnes de commande à NULL.",
+      "0 ligne.",
+      "1 ligne par commande des autres clients."
+    ],
+    "source": "Exercice original · SQL et algèbre relationnelle · sélection, projection et jointure"
+  },
+  {
+    "id": "where-null",
+    "difficulty": 3,
+    "question": "Pourquoi WHERE commandes.statut = 'payée' après un LEFT JOIN élimine-t-il les clients sans commande ?",
+    "answer": "Le statut vaut NULL pour eux et le prédicat n’est pas vrai.",
+    "options": [
+      "Le statut vaut NULL pour eux et le prédicat n’est pas vrai.",
+      "La projection supprime automatiquement les colonnes NULL.",
+      "LEFT JOIN demande toujours au moins une commande."
+    ],
+    "source": "Exercice original · SQL et algèbre relationnelle · sélection, projection et jointure"
+  },
+  {
+    "id": "on-filter",
+    "difficulty": 3,
+    "question": "Où placer le filtre sur les commandes payées pour garder aussi les clients qui n’en ont aucune ?",
+    "answer": "Dans la condition ON du LEFT JOIN.",
+    "options": [
+      "Dans la condition ON du LEFT JOIN.",
+      "Dans WHERE, avec seulement statut = 'payée'.",
+      "Dans ORDER BY, avant le tri par client."
+    ],
+    "source": "Exercice original · SQL et algèbre relationnelle · sélection, projection et jointure"
+  },
+  {
+    "id": "count-null",
+    "difficulty": 3,
+    "question": "Après LEFT JOIN, comment compter les commandes par client si commandes.id est une clé primaire ?",
+    "answer": "COUNT(commandes.id), car les NULL ne sont pas comptés.",
+    "options": [
+      "COUNT(commandes.id), car les NULL ne sont pas comptés.",
+      "COUNT(*), car les lignes sans commande sont automatiquement exclues.",
+      "COUNT(clients.id), car les identifiants clients deviennent NULL."
+    ],
+    "source": "Exercice original · SQL et algèbre relationnelle · sélection, projection et jointure"
+  },
+  {
+    "id": "where-or-miss",
+    "difficulty": 3,
+    "question": "Un client a uniquement une commande impayée. Pourquoi WHERE statut = 'payée' OR commandes.id IS NULL peut-il l’exclure ?",
+    "answer": "Sa ligne a déjà une correspondance impayée, donc aucun identifiant NULL n’est généré.",
+    "options": [
+      "Sa ligne a déjà une correspondance impayée, donc aucun identifiant NULL n’est généré.",
+      "LEFT JOIN crée toujours une ligne NULL supplémentaire par client.",
+      "Le test IS NULL est vrai pour toute commande impayée."
+    ],
+    "source": "Exercice original · SQL et algèbre relationnelle · sélection, projection et jointure"
+  },
+  {
+    "id": "same-name",
+    "difficulty": 3,
+    "question": "Deux clients distincts ont le même nom. Quelle clé permet de calculer des totaux séparés ?",
+    "answer": "clients.id",
+    "options": [
+      "clients.id",
+      "clients.nom uniquement",
+      "commandes.statut"
+    ],
+    "source": "Exercice original · SQL et algèbre relationnelle · sélection, projection et jointure"
+  },
+  {
+    "id": "right-filter",
+    "difficulty": 3,
+    "question": "Quel test repère les clients sans commande après LEFT JOIN, si commandes.id est une clé primaire ?",
+    "answer": "WHERE commandes.id IS NULL",
+    "options": [
+      "WHERE commandes.id IS NULL",
+      "WHERE clients.id IS NULL",
+      "WHERE commandes.id = NULL"
+    ],
+    "source": "Exercice original · SQL et algèbre relationnelle · sélection, projection et jointure"
+  },
+  {
+    "id": "duplicate-join",
+    "difficulty": 3,
+    "question": "Pourquoi joindre uniquement sur la ville peut-il multiplier les lignes inattendues ?",
+    "answer": "Plusieurs lignes peuvent partager la même ville dans chacune des tables.",
+    "options": [
+      "Plusieurs lignes peuvent partager la même ville dans chacune des tables.",
+      "La jointure élimine toujours les doublons de ville.",
+      "Une ville impose une correspondance unique par définition."
+    ],
+    "source": "Exercice original · SQL et algèbre relationnelle · sélection, projection et jointure"
+  }
+];
 export const courses = [
   ...masterSubjects,
   ...m2Packs,
-  ...m1Packs,
+  ...m1Packs.map(pack => pack.id === 'smsau26' ? {...pack, cards:[...pack.cards, ...sqlQuiz]} : pack),
   ...llmModules.map(module => ({...module, track:'data', subject:'LLM & Data Science'})),
 ];

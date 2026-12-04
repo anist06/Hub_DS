@@ -38,3 +38,14 @@ export function readProgress(storage) {
   } catch {}
   return initial();
 }
+export const difficulties = ['Fondamentaux','Application','Approfondissement'];
+
+export function quizPool(course, state, difficulty, previous = []) {
+  const prior = new Set(previous);
+  const eligible = nextCards(course,state).filter(card => (card.difficulty ?? 1) === difficulty);
+  return [...eligible.filter(card => !prior.has(card.id)), ...eligible.filter(card => prior.has(card.id))];
+}
+
+export function canAdvance(correct, total) {
+  return total >= 5 && correct * 100 >= 85 * total;
+}

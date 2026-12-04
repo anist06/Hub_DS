@@ -1,7 +1,7 @@
 import { units, orientation } from './dist/master.mjs';
 import assert from 'node:assert/strict';
 import { courses, tracks } from './dist/knowledge.mjs';
-import { DAY, initial, nextCards, record, xp, readProgress } from './dist/engine.mjs';
+import { canAdvance, quizPool, DAY, initial, nextCards, record, xp, readProgress } from './dist/engine.mjs';
 import { author, checkDraft } from './author.mjs';
 
 const start = performance.now();
@@ -11,6 +11,20 @@ assert.equal(new Set(units.map(unit => unit.code)).size,units.length);
 assert.ok([1,2,3,4].every(semester => units.some(unit => unit.semester === semester)));
 assert.ok(units.every(unit => !unit.practice || courses.some(course => course.id === unit.practice)));
 assert.equal(orientation.length,4);
+const sqlCourse = courses.find(course => course.id === 'smsau26');
+for (const difficulty of [1,2,3]) {
+  const pool = quizPool(sqlCourse,initial(),difficulty);
+  assert.equal(pool.length,7);
+  const previous = pool.slice(0,5).map(card => card.id);
+  const replay = quizPool(sqlCourse,initial(),difficulty,previous);
+  assert.ok(replay.slice(0,2).every(card => !previous.includes(card.id)));
+  assert.equal(new Set(replay.map(card => card.id)).size,7);
+}
+assert.equal(canAdvance(4,4),false);
+assert.equal(canAdvance(4,5),false);
+assert.equal(canAdvance(5,5),true);
+assert.equal(canAdvance(17,20),true);
+assert.equal(canAdvance(16,19),false);
 let scenarios = 0;
 let baseline = 0;
 let adaptive = 0;

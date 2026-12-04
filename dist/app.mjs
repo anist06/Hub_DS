@@ -1,6 +1,6 @@
 import { initDiscovery } from './discover.mjs';
 import { courses, tracks } from './knowledge.mjs';
-import { nextCards, readProgress, record, xp } from './engine.mjs';
+import { canAdvance, difficulties, nextCards, quizPool, readProgress, record, xp } from './engine.mjs';
 
 const byId = id => document.getElementById(id);
 let progress = readProgress(localStorage);
@@ -11,6 +11,7 @@ let index;
 let remediation;
 let sessionCorrect;
 let sessionXp;
+let quizLevel = 1;
 
 function node(tag, value, parent, className) {
   const element = document.createElement(tag);
@@ -27,9 +28,9 @@ function button(label, parent, action, primary = false) {
   return element;
 }
 
-function start(activity) {
+function start(activity, questions = null) {
   mode = activity;
-  queue = nextCards(course, progress);
+  queue = activity === 'card' ? nextCards(course, progress) : questions;
   index = 0;
   remediation = false;
   sessionCorrect = 0;
@@ -90,21 +91,94 @@ function save(card, activity, correct) {
   navigation();
 }
 
+function configureQuiz(panel, suggested = 1, preferredCount = 5) {
+  const form = node('form','',panel,'quiz-setup');
+  node('h3','Préparer le quiz',form);
+  const levelLabel = node('label','Difficulté',form);
+  const level = node('select','',levelLabel);
+  const countLabel = node('label','Nombre de questions',form);
+  const count = node('select','',countLabel);
+  difficulties.forEach((name, position) => {
+    const value = position + 1;
+    const available = quizPool(course,progress,value).length;
+    const option = node('option',name + ' · ' + available,level);
+    option.value = value;
+    option.disabled = !available;
+  });
+  const first = Array.from(level.options).find(option => !option.disabled);
+  if (!first) return;
+  level.value = quizPool(course,progress,suggested).length ? suggested : first.value;
+  function updateCount() {
+    const available = quizPool(course,progress,Number(level.value)).length;
+    count.replaceChildren();
+    for (let number = 1; number <= available; number++) node('option',String(number),count).value = number;
+    count.value = Math.min(preferredCount,available);
+  }
+  level.onchange = updateCount;
+  updateCount();
+  const launch = node('button','Lancer le quiz',form,'primary');
+  launch.type = 'submit';
+  form.onsubmit = event => {
+    event.preventDefault();
+    quizLevel = Number(level.value);
+    const questions = quizPool(course,progress,quizLevel).slice(0,Number(count.value));
+    start('quiz',questions);
+    panel.querySelector('h3')?.focus();
+  };
+}
+
 function render(focus = false) {
   navigation();
-  byId('session-progress').max = queue.length || 1;
+  byId('session-progress').closest('.session-progress').hidden = !queue;
+  byId('session-progress').max = queue?.length || 1;
   byId('session-progress').value = index;
-  byId('session-label').textContent = 'Objectif de séance · ' + index + ' / ' + queue.length;
+  byId('session-label').textContent = 'Objectif de séance · ' + index + ' / ' + (queue?.length ?? 0);
   const panel = byId('study');
   panel.replaceChildren();
+  if (!queue) {
+    configureQuiz(panel);
+    return;
+  }
   const card = queue[index];
   if (!card) {
     node('h3','Session terminée',panel);
     node('p',sessionCorrect + ' / ' + queue.length + ' réussites · +' + sessionXp + ' XP',panel);
-    button('Nouvelle session',panel,() => start(mode),true).focus();
+    if (mode === 'card') {
+      button('Nouvelle session',panel,() => start(mode),true).focus();
+      return;
+    }
+    const total = queue.length;
+    const score = Math.floor(100 * sessionCorrect / total);
+    const previous = queue.map(item => item.id);
+    const nextLevel = quizLevel + 1;
+    const replay = quizPool(course,progress,quizLevel,previous);
+    const unseen = replay.length - total;
+    node('p',score + ' % · ' + difficulties[quizLevel - 1],panel);
+    if (!canAdvance(sessionCorrect,total)) node('p','Pour passer au niveau supérieur : au moins 85 % sur 5 questions ou plus.',panel);
+    if (unseen < total) {
+      node('p',unseen ? unseen + ' nouvelle(s) question(s) disponible(s) dans cette banque.' : 'Toutes les questions de ce niveau ont été vues dans ce quiz.',panel);
+    }
+    const actions = node('div','',panel,'actions');
+    if (canAdvance(sessionCorrect,total) && quizPool(course,progress,nextLevel).length) {
+      button('Passer au niveau supérieur',actions,() => {
+        start('quiz');
+        panel.replaceChildren();
+        configureQuiz(panel,nextLevel,total);
+        panel.querySelector('select')?.focus();
+      },true);
+    }
+    button('Rejouer au même niveau',actions,() => {
+      start('quiz',replay.slice(0,total));
+      panel.querySelector('h3')?.focus();
+    },!actions.children.length);
+    button('Choisir un autre quiz',actions,() => {
+      start('quiz');
+      panel.querySelector('select')?.focus();
+    });
+    actions.querySelector('button').focus();
     return;
   }
-  node('p',remediation ? 'CARTE À REVOIR' : (index + 1) + ' / ' + queue.length,panel,'tag');
+  node('p',remediation ? 'CARTE À REVOIR' : (mode === 'quiz' ? difficulties[quizLevel - 1] + ' · ' : '') + (index + 1) + ' / ' + queue.length,panel,'tag');
   const prompt = node('h3',card.question,panel);
   prompt.tabIndex = -1;
   if (focus) prompt.focus();
