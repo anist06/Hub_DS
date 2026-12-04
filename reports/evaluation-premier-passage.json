@@ -1,0 +1,124 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "scoredBy": "à confronter aux attendus",
+  "results": [
+    {
+      "courseId": "smsau23",
+      "question": "Quelle méthode peut annuler exactement certains coefficients en régression pénalisée, et avec quelle pénalité ?",
+      "expected": "Lasso, pénalité L1 (somme des valeurs absolues). Source : Chapitre 3, p. 35 et 37.",
+      "mode": "un appel sans recherche",
+      "result": {
+        "error": "Gemini HTTP 503"
+      },
+      "calls": 1,
+      "elapsedMs": 1031,
+      "tokensIn": null,
+      "tokensOut": null,
+      "usageComplete": false,
+      "billedCost": null
+    },
+    {
+      "courseId": "smsau23",
+      "question": "Quelle méthode peut annuler exactement certains coefficients en régression pénalisée, et avec quelle pénalité ?",
+      "expected": "Lasso, pénalité L1 (somme des valeurs absolues). Source : Chapitre 3, p. 35 et 37.",
+      "mode": "recherche et relecture",
+      "result": {
+        "error": "Gemini HTTP 503"
+      },
+      "calls": 1,
+      "elapsedMs": 3007,
+      "tokensIn": null,
+      "tokensOut": null,
+      "usageComplete": false,
+      "billedCost": null
+    },
+    {
+      "courseId": "m2-simulation",
+      "question": "Pour comparer deux effectifs, à quel niveau calcule-t-on les différences appariées utilisées pour estimer l’incertitude ?",
+      "expected": "Une différence par réplication appariée (matinée), avec entrées partagées. Source : séance 3.",
+      "mode": "un appel sans recherche",
+      "result": {
+        "error": "Gemini HTTP 503"
+      },
+      "calls": 1,
+      "elapsedMs": 2426,
+      "tokensIn": null,
+      "tokensOut": null,
+      "usageComplete": false,
+      "billedCost": null
+    },
+    {
+      "courseId": "m2-simulation",
+      "question": "Pour comparer deux effectifs, à quel niveau calcule-t-on les différences appariées utilisées pour estimer l’incertitude ?",
+      "expected": "Une différence par réplication appariée (matinée), avec entrées partagées. Source : séance 3.",
+      "mode": "recherche et relecture",
+      "result": {
+        "mode": "gemini",
+        "markdown": "Les différences appariées utilisées pour estimer l'incertitude (l'erreur standard de l'effet moyen) se calculent **par matinée simulée** (à chaque réplication, en comparant les deux effectifs sur les mêmes arrivées et les mêmes services).",
+        "sources": [
+          {
+            "id": "sim-paired",
+            "source": "Stochastic Modeling and Simulation for Data Science · séance 3, « One repetition produces one paired difference »"
+          }
+        ],
+        "trace": [
+          {
+            "action": "recherche BM25",
+            "passages": [
+              "sim-paired"
+            ]
+          },
+          {
+            "action": "accept",
+            "attempt": 1,
+            "feedback": "La réponse est précise, s'appuie directement sur l'extrait fourni et répond correctement à la question posée dans le contexte du cours."
+          }
+        ]
+      },
+      "calls": 2,
+      "elapsedMs": 4971,
+      "tokensIn": 692,
+      "tokensOut": 130,
+      "usageComplete": true,
+      "billedCost": null
+    },
+    {
+      "courseId": "smsau23",
+      "question": "Quel seuil de tolérance exact est imposé dans la correction du TP pour l’arrêt du solveur ?",
+      "expected": "Abstention, aucun seuil du solveur n’est documenté dans le corpus choisi.",
+      "mode": "un appel sans recherche",
+      "result": {
+        "error": "Gemini HTTP 503"
+      },
+      "calls": 1,
+      "elapsedMs": 334,
+      "tokensIn": null,
+      "tokensOut": null,
+      "usageComplete": false,
+      "billedCost": null
+    },
+    {
+      "courseId": "smsau23",
+      "question": "Quel seuil de tolérance exact est imposé dans la correction du TP pour l’arrêt du solveur ?",
+      "expected": "Abstention, aucun seuil du solveur n’est documenté dans le corpus choisi.",
+      "mode": "recherche et relecture",
+      "result": {
+        "mode": "abstention",
+        "markdown": "Je n’ai pas trouvé de passage suffisamment précis pour répondre à cette question dans les supports disponibles de cette UE.",
+        "sources": [],
+        "trace": [
+          {
+            "action": "recherche BM25",
+            "passages": []
+          }
+        ]
+      },
+      "calls": 0,
+      "elapsedMs": 1,
+      "tokensIn": null,
+      "tokensOut": null,
+      "usageComplete": true,
+      "billedCost": null
+    }
+  ]
+}

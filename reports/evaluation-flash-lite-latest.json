@@ -1,0 +1,124 @@
+{
+  "model": "gemini-flash-lite-latest",
+  "scoredBy": "à confronter aux attendus",
+  "results": [
+    {
+      "courseId": "smsau23",
+      "question": "Quelle méthode peut annuler exactement certains coefficients en régression pénalisée, et avec quelle pénalité ?",
+      "expected": "Lasso, pénalité L1 (somme des valeurs absolues). Source : Chapitre 3, p. 35 et 37.",
+      "mode": "un appel sans recherche",
+      "result": {
+        "markdown": "La méthode de régression pénalisée qui permet d'annuler exactement certains coefficients est le **Lasso** (Least Absolute Shrinkage and Selection Operator). \n\nElle utilise une pénalité de type **$L_1$**, qui correspond à la somme des valeurs absolues des coefficients de régression (c'est-à-dire $\\lambda \\sum |\\beta_j|$)."
+      },
+      "calls": 1,
+      "elapsedMs": 4219,
+      "tokensIn": 74,
+      "tokensOut": 95,
+      "usageComplete": true,
+      "billedCost": null
+    },
+    {
+      "courseId": "smsau23",
+      "question": "Quelle méthode peut annuler exactement certains coefficients en régression pénalisée, et avec quelle pénalité ?",
+      "expected": "Lasso, pénalité L1 (somme des valeurs absolues). Source : Chapitre 3, p. 35 et 37.",
+      "mode": "recherche et relecture",
+      "result": {
+        "error": "Gemini HTTP 503"
+      },
+      "calls": 3,
+      "elapsedMs": 12321,
+      "tokensIn": 856,
+      "tokensOut": 73,
+      "usageComplete": false,
+      "billedCost": null
+    },
+    {
+      "courseId": "m2-simulation",
+      "question": "Pour comparer deux effectifs, à quel niveau calcule-t-on les différences appariées utilisées pour estimer l’incertitude ?",
+      "expected": "Une différence par réplication appariée (matinée), avec entrées partagées. Source : séance 3.",
+      "mode": "un appel sans recherche",
+      "result": {
+        "markdown": "L'information propre au support de l'UE (cours de Modélisation stochastique et simulation) concernant le niveau exact de calcul des différences appariées pour comparer deux effectifs et estimer l'incertitude est manquante dans votre requête. Référez-vous au chapitre sur la réduction de variance (par exemple, les variables antithétiques ou l'appariement) de votre support de cours."
+      },
+      "calls": 2,
+      "elapsedMs": 4980,
+      "tokensIn": 84,
+      "tokensOut": 97,
+      "usageComplete": false,
+      "billedCost": null
+    },
+    {
+      "courseId": "m2-simulation",
+      "question": "Pour comparer deux effectifs, à quel niveau calcule-t-on les différences appariées utilisées pour estimer l’incertitude ?",
+      "expected": "Une différence par réplication appariée (matinée), avec entrées partagées. Source : séance 3.",
+      "mode": "recherche et relecture",
+      "result": {
+        "mode": "gemini",
+        "markdown": "Les différences appariées utilisées pour estimer l'incertitude (l'erreur standard de l'effet moyen) se calculent à chaque réplication, soit **une différence par matinée simulée**.",
+        "sources": [
+          {
+            "id": "sim-paired",
+            "source": "Stochastic Modeling and Simulation for Data Science · séance 3, « One repetition produces one paired difference »"
+          }
+        ],
+        "trace": [
+          {
+            "action": "recherche BM25",
+            "passages": [
+              "sim-paired"
+            ]
+          },
+          {
+            "action": "accept",
+            "attempt": 1,
+            "feedback": "La réponse est précise, s'appuie directement sur l'extrait fourni et répond exactement à la question posée dans le cadre du cours de modélisation stochastique et simulation."
+          }
+        ]
+      },
+      "calls": 4,
+      "elapsedMs": 10380,
+      "tokensIn": 677,
+      "tokensOut": 125,
+      "usageComplete": false,
+      "billedCost": null
+    },
+    {
+      "courseId": "smsau23",
+      "question": "Quel seuil de tolérance exact est imposé dans la correction du TP pour l’arrêt du solveur ?",
+      "expected": "Abstention, aucun seuil du solveur n’est documenté dans le corpus choisi.",
+      "mode": "un appel sans recherche",
+      "result": {
+        "markdown": "L'information concernant le seuil de tolérance exact imposé dans la correction du TP pour l'arrêt du solveur est manquante dans les supports de l'UE fournis."
+      },
+      "calls": 1,
+      "elapsedMs": 869,
+      "tokensIn": 75,
+      "tokensOut": 46,
+      "usageComplete": true,
+      "billedCost": null
+    },
+    {
+      "courseId": "smsau23",
+      "question": "Quel seuil de tolérance exact est imposé dans la correction du TP pour l’arrêt du solveur ?",
+      "expected": "Abstention, aucun seuil du solveur n’est documenté dans le corpus choisi.",
+      "mode": "recherche et relecture",
+      "result": {
+        "mode": "abstention",
+        "markdown": "Je n’ai pas trouvé de passage suffisamment précis pour répondre à cette question dans les supports disponibles de cette UE.",
+        "sources": [],
+        "trace": [
+          {
+            "action": "recherche BM25",
+            "passages": []
+          }
+        ]
+      },
+      "calls": 0,
+      "elapsedMs": 1,
+      "tokensIn": null,
+      "tokensOut": null,
+      "usageComplete": true,
+      "billedCost": null
+    }
+  ]
+}

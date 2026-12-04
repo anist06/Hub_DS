@@ -1,0 +1,155 @@
+{
+  "scope": "Cas de régression contrôlé : réponses du rédacteur et du relecteur simulées, aucun appel Gemini.",
+  "task": "Générer une question d’application sur le critère AIC.",
+  "attempts": [
+    {
+      "feedbackReceived": null,
+      "draft": {
+        "questions": [
+          {
+            "anchorId": "aic-select",
+            "question": "Quel AIC est retenu dans cette comparaison de modèles ajustés sur les mêmes données ?",
+            "options": [
+              "Celui à 112.",
+              "Celui à 112.",
+              "Celui dont le score est absent."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "feedbackReceived": "Certaines questions étaient dupliquées, mal formées ou non rattachées à une fiche.",
+      "draft": {
+        "questions": [
+          {
+            "anchorId": "aic-select",
+            "question": "Pour ces mêmes observations, quel modèle retenir selon le critère AIC ?",
+            "options": [
+              "Celui à 112.",
+              "Celui à 120.",
+              "Celui qui a le plus de coefficients."
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "result": {
+    "questions": [
+      {
+        "id": "aic-select",
+        "question": "Pour ces mêmes observations, quel modèle retenir selon le critère AIC ?",
+        "options": [
+          "Celui à 112.",
+          "Celui à 120.",
+          "Celui qui a le plus de coefficients."
+        ],
+        "answer": "Celui à 112.",
+        "source": "Supports M1 · Modèle linéaire · Chapitre 3 · p. 61–62"
+      }
+    ],
+    "trace": [
+      {
+        "attempt": 1,
+        "passages": [
+          {
+            "anchor": "aic-select",
+            "retrieved": [
+              {
+                "id": "ols",
+                "source": "Chapitre 1 · Régression linéaire simple · p. 23–24",
+                "score": 0.9422813784392129
+              },
+              {
+                "id": "slope",
+                "source": "Supports M1 · Modèle linéaire · Chapitre 1 · pente de la droite",
+                "score": 0.9205735309837021
+              }
+            ]
+          },
+          {
+            "anchor": "slope",
+            "retrieved": [
+              {
+                "id": "aic-select",
+                "source": "Supports M1 · Modèle linéaire · Chapitre 3 · p. 61–62",
+                "score": 0.8959497984241729
+              }
+            ]
+          },
+          {
+            "anchor": "ols",
+            "retrieved": [
+              {
+                "id": "aic-select",
+                "source": "Supports M1 · Modèle linéaire · Chapitre 3 · p. 61–62",
+                "score": 0.9037028860155699
+              }
+            ]
+          },
+          {
+            "anchor": "resid",
+            "retrieved": []
+          }
+        ],
+        "check": "Certaines questions étaient dupliquées, mal formées ou non rattachées à une fiche."
+      },
+      {
+        "attempt": 2,
+        "passages": [
+          {
+            "anchor": "aic-select",
+            "retrieved": [
+              {
+                "id": "ols",
+                "source": "Chapitre 1 · Régression linéaire simple · p. 23–24",
+                "score": 0.9422813784392129
+              },
+              {
+                "id": "slope",
+                "source": "Supports M1 · Modèle linéaire · Chapitre 1 · pente de la droite",
+                "score": 0.9205735309837021
+              }
+            ]
+          },
+          {
+            "anchor": "slope",
+            "retrieved": [
+              {
+                "id": "aic-select",
+                "source": "Supports M1 · Modèle linéaire · Chapitre 3 · p. 61–62",
+                "score": 0.8959497984241729
+              }
+            ]
+          },
+          {
+            "anchor": "ols",
+            "retrieved": [
+              {
+                "id": "aic-select",
+                "source": "Supports M1 · Modèle linéaire · Chapitre 3 · p. 61–62",
+                "score": 0.9037028860155699
+              }
+            ]
+          },
+          {
+            "anchor": "resid",
+            "retrieved": []
+          }
+        ],
+        "check": "Format et ancrage valides",
+        "review": {
+          "status": "accept",
+          "feedback": "Le choix correspond à la fiche AIC."
+        }
+      }
+    ],
+    "stop": "accepted",
+    "metrics": {
+      "elapsedMs": 17,
+      "inputTokens": null,
+      "outputTokens": null
+    }
+  }
+}

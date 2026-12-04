@@ -1,0 +1,104 @@
+{
+  "model": "gemini-2.5-flash-lite",
+  "scoredBy": "à confronter aux attendus",
+  "results": [
+    {
+      "courseId": "smsau23",
+      "question": "Quelle méthode peut annuler exactement certains coefficients en régression pénalisée, et avec quelle pénalité ?",
+      "expected": "Lasso, pénalité L1 (somme des valeurs absolues). Source : Chapitre 3, p. 35 et 37.",
+      "mode": "un appel sans recherche",
+      "result": {
+        "error": "Gemini HTTP 404"
+      },
+      "calls": 1,
+      "elapsedMs": 381,
+      "tokensIn": null,
+      "tokensOut": null,
+      "usageComplete": false,
+      "billedCost": null
+    },
+    {
+      "courseId": "smsau23",
+      "question": "Quelle méthode peut annuler exactement certains coefficients en régression pénalisée, et avec quelle pénalité ?",
+      "expected": "Lasso, pénalité L1 (somme des valeurs absolues). Source : Chapitre 3, p. 35 et 37.",
+      "mode": "recherche et relecture",
+      "result": {
+        "error": "Gemini HTTP 404"
+      },
+      "calls": 1,
+      "elapsedMs": 108,
+      "tokensIn": null,
+      "tokensOut": null,
+      "usageComplete": false,
+      "billedCost": null
+    },
+    {
+      "courseId": "m2-simulation",
+      "question": "Pour comparer deux effectifs, à quel niveau calcule-t-on les différences appariées utilisées pour estimer l’incertitude ?",
+      "expected": "Une différence par réplication appariée (matinée), avec entrées partagées. Source : séance 3.",
+      "mode": "un appel sans recherche",
+      "result": {
+        "error": "Gemini HTTP 404"
+      },
+      "calls": 1,
+      "elapsedMs": 64,
+      "tokensIn": null,
+      "tokensOut": null,
+      "usageComplete": false,
+      "billedCost": null
+    },
+    {
+      "courseId": "m2-simulation",
+      "question": "Pour comparer deux effectifs, à quel niveau calcule-t-on les différences appariées utilisées pour estimer l’incertitude ?",
+      "expected": "Une différence par réplication appariée (matinée), avec entrées partagées. Source : séance 3.",
+      "mode": "recherche et relecture",
+      "result": {
+        "error": "Gemini HTTP 404"
+      },
+      "calls": 1,
+      "elapsedMs": 67,
+      "tokensIn": null,
+      "tokensOut": null,
+      "usageComplete": false,
+      "billedCost": null
+    },
+    {
+      "courseId": "smsau23",
+      "question": "Quel seuil de tolérance exact est imposé dans la correction du TP pour l’arrêt du solveur ?",
+      "expected": "Abstention, aucun seuil du solveur n’est documenté dans le corpus choisi.",
+      "mode": "un appel sans recherche",
+      "result": {
+        "error": "Gemini HTTP 404"
+      },
+      "calls": 1,
+      "elapsedMs": 61,
+      "tokensIn": null,
+      "tokensOut": null,
+      "usageComplete": false,
+      "billedCost": null
+    },
+    {
+      "courseId": "smsau23",
+      "question": "Quel seuil de tolérance exact est imposé dans la correction du TP pour l’arrêt du solveur ?",
+      "expected": "Abstention, aucun seuil du solveur n’est documenté dans le corpus choisi.",
+      "mode": "recherche et relecture",
+      "result": {
+        "mode": "abstention",
+        "markdown": "Je n’ai pas trouvé de passage suffisamment précis pour répondre à cette question dans les supports disponibles de cette UE.",
+        "sources": [],
+        "trace": [
+          {
+            "action": "recherche BM25",
+            "passages": []
+          }
+        ]
+      },
+      "calls": 0,
+      "elapsedMs": 1,
+      "tokensIn": null,
+      "tokensOut": null,
+      "usageComplete": true,
+      "billedCost": null
+    }
+  ]
+}
