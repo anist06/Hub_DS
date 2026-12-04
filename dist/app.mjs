@@ -1,4 +1,4 @@
-import { courses } from './knowledge.mjs';
+import { courses, tracks } from './knowledge.mjs';
 import { nextCards, readProgress, record, xp } from './engine.mjs';
 
 const byId = id => document.getElementById(id);
@@ -34,8 +34,24 @@ function start(activity) {
 }
 
 function navigation() {
+  const disciplines = byId('tracks');
+  for (const [position, track] of tracks.entries()) {
+    let entry = disciplines.children[position];
+    if (!entry) {
+      entry = button(track.title, disciplines, () => {
+        course = courses.find(item => item.track === track.id);
+        start(mode);
+      });
+    }
+    entry.setAttribute('aria-pressed', course.track === track.id);
+  }
+
   const nav = byId('courses');
-  for (const [position, item] of courses.entries()) {
+  if (nav.dataset.track !== course.track) {
+    nav.replaceChildren();
+    nav.dataset.track = course.track;
+  }
+  for (const [position, item] of courses.filter(item => item.track === course.track).entries()) {
     let entry = nav.children[position];
     if (!entry) {
       entry = button(item.title, nav, () => { course = item; start(mode); });
@@ -44,7 +60,7 @@ function navigation() {
     entry.lastElementChild.textContent = xp(progress,item.id) + ' XP';
     entry.setAttribute('aria-pressed', course.id === item.id);
   }
-  byId('week').textContent = 'Semaine ' + course.week;
+  byId('week').textContent = course.week ? course.subject + ' · semaine ' + course.week : tracks.find(track => track.id === course.track).title;
   byId('course-title').textContent = course.title;
   byId('xp').textContent = xp(progress,course.id) + ' XP';
   byId('cards').setAttribute('aria-pressed', mode === 'card');
@@ -78,7 +94,7 @@ function render(focus = false) {
   const next = () => { index++; remediation = false; render(true); };
   const reveal = () => {
     node('p',card.answer,panel);
-    node('p','Support du cours · ' + course.source,panel,'source');
+    node('p',course.week ? 'Support du cours · ' + course.source : course.source,panel,'source');
   };
   if (remediation) {
     reveal();

@@ -1,4 +1,4 @@
-export const courses = [
+const llmModules = [
   {
     "id": "tokens",
     "title": "Tokenisation",
@@ -139,4 +139,146 @@ export const courses = [
       }
     ]
   }
+];
+
+const masterSubjects = [
+  {
+    "id": "linear",
+    "track": "math",
+    "title": "Algèbre linéaire",
+    "source": "Fiche de démonstration · à rattacher au support du master",
+    "cards": [
+      {
+        "id": "rank",
+        "question": "Pour une matrice réelle A de taille m × n, que vaut dim ker(A) ?",
+        "answer": "n − rang(A).",
+        "options": [
+          "n − rang(A).",
+          "m − rang(A).",
+          "n + rang(A)."
+        ]
+      },
+      {
+        "id": "sym",
+        "question": "Quel résultat vaut pour toute matrice réelle symétrique ?",
+        "answer": "Elle est diagonalisable dans une base orthonormée.",
+        "options": [
+          "Elle est diagonalisable dans une base orthonormée.",
+          "Toutes ses valeurs propres sont positives.",
+          "Elle est toujours inversible."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "optim",
+    "track": "math",
+    "title": "Optimisation",
+    "source": "Fiche de démonstration · à rattacher au support du master",
+    "cards": [
+      {
+        "id": "convex",
+        "question": "Pour une fonction convexe différentiable sur ℝⁿ, que garantit un gradient nul ?",
+        "answer": "Un minimum global.",
+        "options": [
+          "Un minimum global.",
+          "Un maximum global.",
+          "Un unique minimum global."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "prob",
+    "track": "stats",
+    "title": "Probabilités",
+    "source": "Fiche de démonstration · à rattacher au support du master",
+    "cards": [
+      {
+        "id": "variance",
+        "question": "Quelle est Var(X + Y) si X et Y sont indépendantes et de variance finie ?",
+        "answer": "Var(X) + Var(Y).",
+        "options": [
+          "Var(X) + Var(Y).",
+          "Var(X) × Var(Y).",
+          "Var(X) − Var(Y)."
+        ]
+      },
+      {
+        "id": "bayes",
+        "question": "Que vaut P(A | B) si P(B) > 0 ?",
+        "answer": "P(B | A) P(A) / P(B), lorsque P(A) > 0.",
+        "options": [
+          "P(B | A) P(A) / P(B), lorsque P(A) > 0.",
+          "P(A) / P(B) pour tous A et B.",
+          "P(A) P(B)."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "inference",
+    "track": "stats",
+    "title": "Inférence statistique",
+    "source": "Fiche de démonstration · à rattacher au support du master",
+    "cards": [
+      {
+        "id": "pvalue",
+        "question": "Que mesure une p-valeur sous H₀ ?",
+        "answer": "La probabilité d’une statistique au moins aussi extrême que celle observée, selon le test.",
+        "options": [
+          "La probabilité d’une statistique au moins aussi extrême que celle observée, selon le test.",
+          "La probabilité que H₀ soit vraie.",
+          "La taille de l’effet observé."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ml",
+    "track": "data",
+    "title": "Apprentissage statistique",
+    "source": "Fiche de démonstration · à rattacher au support du master",
+    "cards": [
+      {
+        "id": "leak",
+        "question": "Sur quelles données ajuste-t-on la standardisation avant un test final ?",
+        "answer": "Sur les données d’entraînement uniquement.",
+        "options": [
+          "Sur les données d’entraînement uniquement.",
+          "Sur les données de test uniquement.",
+          "Sur toutes les données avant la séparation."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sql",
+    "track": "data",
+    "title": "Bases de données",
+    "source": "Fiche de démonstration · à rattacher au support du master",
+    "cards": [
+      {
+        "id": "joins",
+        "question": "Quelles lignes un LEFT JOIN conserve-t-il ?",
+        "answer": "Toutes les lignes de gauche, même sans correspondance à droite.",
+        "options": [
+          "Toutes les lignes de gauche, même sans correspondance à droite.",
+          "Uniquement les lignes avec correspondance.",
+          "Toutes les lignes de droite uniquement."
+        ]
+      }
+    ]
+  }
+];
+
+export const tracks = [
+  {id:'math', title:'Mathématiques'},
+  {id:'stats', title:'Statistiques'},
+  {id:'data', title:'Data science'},
+];
+
+export const courses = [
+  ...masterSubjects,
+  ...llmModules.map(module => ({...module, track:'data', subject:'LLM & Data Science'})),
 ];

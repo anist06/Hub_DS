@@ -2,7 +2,7 @@
 
 Anis TALBI · Gildas ADJAHOSSOU · Mamadou NDIAGNE · quatrième nom à renseigner.
 
-Un étudiant révise le cours LLM & Data Science par matière. Les erreurs remontent en tête de la prochaine session. Le quiz propose une remédiation ciblée et l'XP valorise les réussites par matière.
+Le hub couvre trois disciplines du master : Mathématiques, Statistiques et Data science. Les cinq modules LLM restent accessibles en Data science. Les erreurs remontent en tête de la prochaine session. Le quiz propose une remédiation ciblée et l'XP valorise les réussites par matière.
 
 ## Démarrer
 
@@ -12,7 +12,7 @@ La progression est enregistrée dans le navigateur sur le poste courant. Les fla
 
 ## Kit et capitalisation
 
-- **Knowledge** · Dix cartes initiales et leurs supports de cours dans `dist/knowledge.mjs`. Les chemins des PDF renvoient au dépôt du cours.
+- **Knowledge** · Le catalogue, les cartes et leurs références dans `dist/knowledge.mjs`. Les chemins des PDF renvoient au dépôt du cours.
 - **Skill** · `skills/revision-coach.md` décrit la sélection, la remédiation et la revue des nouvelles cartes.
 - **Tools** · Le moteur sélectionne, corrige, planifie et comptabilise. Le contrôle auteur valide le format, la présence de la réponse de référence et l'unicité des options.
 - **Capitalisation** · Les erreurs, échéances et récompenses occupent des enregistrements versionnés, liés aux identifiants stables de la matière et de la notion. Les propositions de quiz sont des brouillons revus à la main avant ajout au corpus.
@@ -21,8 +21,12 @@ Pour générer un brouillon, renseigner GEMINI_API_KEY et GEMINI_MODEL dans l'en
 
 ## Évaluation et démo
 
-Sur dix scénarios déterministes, chaque notion est tour à tour posée comme erreur connue. L'ordre fixe présente la notion attendue en premier dans 5 cas sur 10, contre 10 sur 10 pour l'ordre adaptatif. Ce test contrôle la règle de priorisation. Il ne mesure pas un gain d'apprentissage.
+Sur le catalogue actuel, chaque notion est tour à tour posée comme erreur connue. Le script affiche les scores actualisés des deux stratégies. Ce test contrôle la règle de priorisation. Il ne mesure pas un gain d'apprentissage.
 
 Le test auteur injecte un brouillon contenant deux options identiques. En un passage il est bloqué. La deuxième tentative reçoit le diagnostic et produit un brouillon acceptable pour revue. Ce scénario simulé n'utilise aucun appel API. Le mode Gemini demande un essai réel et une mesure de temps, qualité et coût avant le rendu final. La recherche s'effectue par identifiant et l'état de maîtrise repose sur des règles. Les embeddings, la recherche sémantique et l'entraînement d'un classifieur restent à intégrer si leur apport peut être mesuré.
 
 Démo de six minutes : choisir RAG, rater BM25, ouvrir la carte de remédiation, relancer une session et vérifier la priorité. Réussir un quiz dans un autre cours pour montrer l'XP distincte. Terminer avec les résultats reproductibles et la trace auteur.
+
+## Ajouter une UE au catalogue
+
+Dans `dist/knowledge.mjs`, ajouter une matière avec un identifiant stable, une discipline, une référence de support et des cartes aux identifiants uniques. Conserver les identifiants publiés pour préserver l'XP et les échéances. Les nouvelles cartes hors LLM sont des exemples originaux de démonstration. Associer chaque fiche au support validé par l'équipe pédagogique avant diffusion.

@@ -1,14 +1,18 @@
 import assert from 'node:assert/strict';
-import { courses } from './dist/knowledge.mjs';
+import { courses, tracks } from './dist/knowledge.mjs';
 import { DAY, initial, nextCards, record, xp, readProgress } from './dist/engine.mjs';
 import { author, checkDraft } from './author.mjs';
 
 const start = performance.now();
+assert.equal(new Set(courses.map(course => course.id)).size,courses.length);
+assert.ok(tracks.every(track => courses.some(course => course.track === track.id)));
+let scenarios = 0;
 let baseline = 0;
 let adaptive = 0;
 for (const course of courses) {
   for (const card of course.cards) assert.equal(checkDraft({question:card.question,options:card.options},card),null);
   for (const target of course.cards) {
+    scenarios++;
     const missed = record(initial(),course.id,target.id,'quiz',false,0).state;
     baseline += Number(course.cards[0].id === target.id);
     adaptive += Number(nextCards(course,missed,0)[0].id === target.id);
@@ -30,5 +34,5 @@ assert.equal(revised.status,'review');
 assert.equal(revised.trace.length,2);
 assert.equal(revised.trace[0].feedback,'Options dupliquées.');
 assert.equal(revised.trace[1].feedback,null);
-console.log(JSON.stringify({scenarios:10, staticOrder:baseline, adaptiveOrder:adaptive,
+console.log(JSON.stringify({scenarios, staticOrder:baseline, adaptiveOrder:adaptive,
   authorOneAttempt:'blocked', authorTwoAttempts:'review', elapsedMs:performance.now()-start, apiCalls:0},null,2));
