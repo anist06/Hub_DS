@@ -193,4 +193,28 @@ const passages = {
   ]
 };
 
-export const courseNotes = {...passages, smsau23:[...regularization.smsau23,...passages.smsau23]};
+function kkt(source, application) {
+  const title = 'Conditions de Karush–Kuhn–Tucker (KKT)';
+  const items = [
+    'Les conditions **KKT** servent à caractériser un optimum d’un problème sous contraintes à l’aide du lagrangien et de ses multiplicateurs.',
+    '- **Stationnarité** : le gradient du lagrangien par rapport aux variables s’annule.',
+    '- **Faisabilité primale** : le point satisfait les égalités et les inégalités du problème.',
+    '- **Faisabilité duale** : pour des contraintes gᵢ(x) ≤ 0, leurs multiplicateurs λᵢ sont non négatifs.',
+    '- **Complémentarité** : λᵢ gᵢ(x) = 0. Une contrainte stricte a un multiplicateur nul.',
+    'Dans le cadre convexe et différentiable du cours, sous la condition de Slater, ces conditions caractérisent l’optimum.',
+    application,
+  ].filter(Boolean);
+  return {
+    id:'kkt-course', aliases:['kkt','karush kuhn tucker','conditions de karush kuhn tucker'],
+    source, text:title + ' ' + items.join(' '),
+    markdown:['### ' + title, ...items].join('\n\n'),
+  };
+}
+
+export const courseNotes = {
+  ...passages,
+  smsau23:[...regularization.smsau23,...passages.smsau23],
+  smsbu27:[kkt('Optimisation M1 · M1DS_optimization_classnotes.pdf, p. 39 du PDF · théorème 5.6'),...passages.smsbu27],
+  'm2-svm':[kkt('Mathématiques SD 2 · M2DS_MathSD2_cours.pdf, p. 17–18 du PDF · théorèmes 2.6 et 2.8 ; TP1, p. 2',
+    'Dans le TP SVM, la complémentarité aide à montrer que seuls les vecteurs de support interviennent dans le calcul du séparateur.'),...passages['m2-svm']],
+};

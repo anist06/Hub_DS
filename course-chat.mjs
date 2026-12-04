@@ -24,7 +24,16 @@ export async function answerCourse(course, question, {write, review} = {}) {
   });
   let hits = [...matched, ...ranked.filter(hit => !matched.some(note => note.id === hit.id))].slice(0,4);
   const trace = [{action:'recherche BM25',passages:hits.map(({id}) => id)}];
-  if (!hits.length) return abstain(trace);
+  if (!hits.length) {
+    const related = units.filter(unit => unit.practice !== course.id && unit.support &&
+      courseNotes[unit.practice]?.some(note => note.aliases.some(alias => query.includes(' ' + tokenize(alias).join(' ') + ' '))));
+    if (related.length) {
+      return abstain(trace,'Cette notion figure dans un autre support indexé : **' +
+        related.map(unit => unit.title + ' (' + unit.code + ')').join(' ou ') +
+        '**. Sélectionne cette UE pour consulter son passage de cours.');
+    }
+    return abstain(trace);
+  }
   if (!write || !review) {
     if (matched.length) {
       return {mode:'fiche',markdown:matched.map(note => note.markdown).join('\n\n'),

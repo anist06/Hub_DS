@@ -42,6 +42,15 @@ assert.match(lasso.markdown,/valeurs absolues/);
 const unknownPenalty = await answerCourse(ridgeCourse,"qu'est-ce que la régularisation elastic net?");
 assert.equal(unknownPenalty.mode,'abstention');
 assert.deepEqual(unknownPenalty.sources,[]);
+for (const id of ['smsbu27','m2-svm']) {
+  const kkt = await answerCourse(courses.find(course => course.id === id),"qu'est-ce que KKT?");
+  assert.deepEqual(kkt.sources.map(source => source.id),['kkt-course']);
+  assert.match(kkt.markdown,/Complémentarité/);
+}
+const misplacedKkt = await answerCourse(sqlCourse,"qu'est-ce que KKT?");
+assert.equal(misplacedKkt.mode,'abstention');
+assert.match(misplacedKkt.markdown,/SMSBU27/);
+assert.deepEqual(misplacedKkt.sources,[]);
 const question = 'Comment fonctionne une projection des attributs en algèbre relationnelle ?';
 const excerpts = await answerCourse(sqlCourse,question);
 assert.equal(excerpts.mode,'fiche');
