@@ -1,3 +1,4 @@
+import { courses } from './knowledge.mjs';
 import { mountNotebook } from './notebook.mjs';
 import { orientation, programme, units } from './master.mjs';
 
@@ -37,6 +38,8 @@ export function initDiscovery({openPractice, openQuiz, resetQuiz}) {
       const actions = add('div','',details);
       actions.className = 'actions unit-actions';
       if (unit.support) {
+        const course = courses.find(item => item.id === unit.practice);
+        if (course) add('p',course.cards.length + ' cartes et questions de révision',details);
         const quiz = add('button','Lancer le quiz de cette UE',actions);
         quiz.type = 'button';
         quiz.className = 'primary';

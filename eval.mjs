@@ -27,6 +27,8 @@ assert.equal(orientation.length,4);
 for (const unit of units.filter(unit => unit.support)) {
   const pack = courses.find(course => course.id === unit.practice);
   assert.ok(pack?.cards.length && pack.cards.every(card => card.source));
+  assert.equal(new Set(pack.cards.map(card => card.id)).size,pack.cards.length);
+  for (const level of [1,2,3]) assert.ok(quizPool(pack,initial(),level).length >= 5,unit.code);
   assert.ok(courseNotes[unit.practice]?.length);
   assert.ok(courseNotes[unit.practice].every(note => !pack.cards.some(card => card.id === note.id)));
 }

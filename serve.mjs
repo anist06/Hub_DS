@@ -5,7 +5,7 @@ import { handleQuizRequest } from './quiz-api.mjs';
 
 const files = new Map([
   ['/', ['index.html','text/html']], ['/style.css',['style.css','text/css']],
-  ...['app','engine','knowledge','master','discover','intent','notebook'].map(name => ['/' + name + '.mjs',[name + '.mjs','text/javascript']]),
+  ...['app','engine','knowledge','master','discover','intent','notebook','ue-practice'].map(name => ['/' + name + '.mjs',[name + '.mjs','text/javascript']]),
 ]);
 
 createServer(async (req,res) => {

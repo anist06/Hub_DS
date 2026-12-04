@@ -1,3 +1,5 @@
+import { supplementalCards } from './ue-practice.mjs';
+
 const llmModules = [
   {
     "id": "tokens",
@@ -1040,7 +1042,7 @@ const linearModelQuiz = [
 const extraQuestions = {smsau23:linearModelQuiz, smsau26:sqlQuiz};
 export const courses = [
   ...masterSubjects,
-  ...m2Packs,
-  ...m1Packs.map(pack => ({...pack, cards:[...pack.cards, ...(extraQuestions[pack.id] ?? [])]})),
+  ...m2Packs.map(pack => ({...pack, cards:[...pack.cards, ...(supplementalCards[pack.id] ?? [])]})),
+  ...m1Packs.map(pack => ({...pack, cards:[...pack.cards, ...(extraQuestions[pack.id] ?? supplementalCards[pack.id] ?? [])]})),
   ...llmModules.map(module => ({...module, track:'data', subject:'LLM & Data Science'})),
 ];
