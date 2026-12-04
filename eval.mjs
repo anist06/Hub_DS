@@ -28,6 +28,11 @@ for (const unit of units.filter(unit => unit.support)) {
   assert.ok(pack?.cards.length && pack.cards.every(card => card.source));
 }
 const sqlCourse = courses.find(course => course.id === 'smsau26');
+const ridgeCourse = courses.find(course => course.id === 'smsau23');
+const ridge = await answerCourse(ridgeCourse,"qu'est ce que la régression ridge?");
+assert.equal(ridge.mode,'fiche');
+assert.deepEqual(ridge.sources.map(source => source.id),['ridge-definition']);
+assert.match(ridge.markdown,/carrés des coefficients/);
 const question = 'Comment fonctionne une projection des attributs en algèbre relationnelle ?';
 const excerpts = await answerCourse(sqlCourse,question);
 assert.equal(excerpts.mode,'extraits');

@@ -76,7 +76,8 @@ export function mountNotebook(unit,parent) {
       }
       output.replaceChildren();
       add('p','Sortie [' + index + '] · ' + (result.mode === 'gemini' ? 'Gemini · réponse relue' :
-        result.mode === 'extraits' ? 'Extraits BM25 · Gemini non configuré' : 'Réponse non établie'),output,'tag');
+        result.mode === 'fiche' ? 'Fiche de cours · mode local' :
+          result.mode === 'extraits' ? 'Extraits BM25 · Gemini non configuré' : 'Réponse non établie'),output,'tag');
       renderMarkdown(result.markdown,output);
       if (result.sources.length) {
         add('h4','Sources',output);
