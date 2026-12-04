@@ -219,3 +219,11 @@ aside, .workspace { background: var(--paper); border: 1px solid var(--line); bor
 
 .quiz-coach input { display: block; width: 100%; padding: 8px; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
 .quiz-coach summary, .generation-trace summary { cursor: pointer; font-weight: 650; }
+
+.course-notebook { margin-top: 20px; border-left: 4px solid #cc816a; padding-left: 12px; }
+.notebook-cell { margin: 12px 0; padding: 14px; border: 1px solid var(--line); background: #fffef9; border-radius: 9px; }
+.notebook-cell textarea { display: block; width: 100%; margin-top: 6px; padding: 10px; font: inherit; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; resize: vertical; }
+.notebook-output { margin-top: 10px; padding: 10px; border-radius: 6px; background: var(--mint); overflow-wrap: anywhere; }
+.notebook-output pre { overflow: auto; padding: 8px; background: var(--paper); }
+.notebook-output h4 { margin: 12px 0 5px; }
+.notebook-output summary { cursor: pointer; }

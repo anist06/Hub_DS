@@ -1,3 +1,4 @@
+import { mountNotebook } from './notebook.mjs';
 import { orientation, programme, units } from './master.mjs';
 
 export function initDiscovery({openPractice, openQuiz, resetQuiz}) {
@@ -53,6 +54,14 @@ export function initDiscovery({openPractice, openQuiz, resetQuiz}) {
         quiz.type = 'button';
         quiz.className = 'primary';
         quiz.onclick = () => openQuiz(unit.practice);
+        const ask = add('button','Poser une question sur cette UE',actions);
+        ask.type = 'button';
+        let input;
+        ask.onclick = () => {
+          resetQuiz();
+          input ??= mountNotebook(unit,details);
+          input.focus();
+        };
       } else {
         add('p','Quiz de cette UE en attente du support de cours.',details);
       }

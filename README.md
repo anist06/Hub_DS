@@ -65,3 +65,7 @@ Cocher « Générer des questions avec Gemini » dans la préparation du quiz. C
 Lancer node eval-llm.mjs pour reproduire les comparaisons hors ligne. Le jeu synthétique de classification est distinct de l'entraînement, mais petit. Le scénario de recherche est construit pour illustrer le rôle de la rareté des mots, et le scénario de boucle utilise des réponses simulées. Ces résultats ne mesurent pas la qualité réelle de Gemini.
 
 Lancer node --env-file=.env eval-llm.mjs --gemini pour obtenir les sorties du comparatif réel avec un passage ou deux tentatives, les traces, le temps et les tokens disponibles. Relire les questions contre les fiches avant d'attribuer une note de qualité. Les budgets du fournisseur ne sont pas estimés ici. La recherche est lexicale et le corpus est constitué des fiches et notes locales.
+
+## Carnet de questions
+
+Dans Visite ciblée, une UE dotée de supports propose « Poser une question sur cette UE ». Chaque question ouvre une cellule de réponse Markdown et indique ses sources. Le serveur recherche par BM25 dans les fiches du cours sélectionné. Avec Gemini, une rédaction et une relecture distinctes permettent une révision ou une seconde recherche. Sans Gemini, le carnet présente les extraits trouvés. Le carnet reste dans la page et ne stocke pas les conversations.

@@ -1,14 +1,15 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
+import { handleCourseChat } from './course-chat.mjs';
 import { handleQuizRequest } from './quiz-api.mjs';
 
 const files = new Map([
   ['/', ['index.html','text/html']], ['/style.css',['style.css','text/css']],
-  ...['app','engine','knowledge','master','discover','intent'].map(name => ['/' + name + '.mjs',[name + '.mjs','text/javascript']]),
+  ...['app','engine','knowledge','master','discover','intent','notebook'].map(name => ['/' + name + '.mjs',[name + '.mjs','text/javascript']]),
 ]);
 
 createServer(async (req,res) => {
-  if (await handleQuizRequest(req,res)) return;
+  if (await handleQuizRequest(req,res) || await handleCourseChat(req,res)) return;
   const file = files.get(req.url);
   if (!file || req.method !== 'GET') return res.writeHead(404).end();
   try {

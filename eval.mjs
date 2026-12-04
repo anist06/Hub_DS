@@ -1,3 +1,4 @@
+import { answerCourse } from './course-chat.mjs';
 import { units, orientation } from './dist/master.mjs';
 import assert from 'node:assert/strict';
 import { courses, tracks } from './dist/knowledge.mjs';
@@ -27,6 +28,22 @@ for (const unit of units.filter(unit => unit.support)) {
   assert.ok(pack?.cards.length && pack.cards.every(card => card.source));
 }
 const sqlCourse = courses.find(course => course.id === 'smsau26');
+const question = 'Comment fonctionne une projection des attributs en algèbre relationnelle ?';
+const excerpts = await answerCourse(sqlCourse,question);
+assert.equal(excerpts.mode,'extraits');
+assert.ok(excerpts.sources.some(source => source.id === 'project'));
+assert.equal((await answerCourse(sqlCourse,'astrophysique volcan marées')).mode,'abstention');
+let writes = 0;
+const grounded = await answerCourse(sqlCourse,question,{
+  write:async ({passages,feedback}) => ({
+    markdown:'### Projection\nElle conserve les attributs demandés.',
+    citations:[++writes === 1 ? 'une-autre-ue' : (assert.ok(feedback), passages[0].id)],
+  }),
+  review:async () => ({status:'accept',feedback:''}),
+});
+assert.equal(grounded.mode,'gemini');
+assert.equal(writes,2);
+assert.ok(grounded.trace.some(step => step.action === 'contrôle des citations'));
 for (const difficulty of [1,2,3]) {
   const pool = quizPool(sqlCourse,initial(),difficulty);
   assert.equal(pool.length,7);
