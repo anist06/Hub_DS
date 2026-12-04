@@ -227,3 +227,5 @@ aside, .workspace { background: var(--paper); border: 1px solid var(--line); bor
 .notebook-output pre { overflow: auto; padding: 8px; background: var(--paper); }
 .notebook-output h4 { margin: 12px 0 5px; }
 .notebook-output summary { cursor: pointer; }
+
+.notebook-math, .notebook-output .katex-display { overflow-x: auto; overflow-y: hidden; }

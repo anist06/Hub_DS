@@ -10,7 +10,12 @@ const files = new Map([
 
 createServer(async (req,res) => {
   if (await handleQuizRequest(req,res) || await handleCourseChat(req,res)) return;
-  const file = files.get(req.url);
+  const asset = req.url.match(/^\/vendor\/katex\/(katex\.min\.(?:css|js)|auto-render\.min\.js|fonts\/KaTeX_[A-Za-z0-9-]+\.woff2)$/);
+  const katex = asset?.[1];
+  const file = files.get(req.url) ?? (katex && [
+    'vendor/katex/' + katex,
+    katex.endsWith('.woff2') ? 'font/woff2' : katex.endsWith('.css') ? 'text/css' : 'text/javascript',
+  ]);
   if (!file || req.method !== 'GET') return res.writeHead(404).end();
   try {
     const body = await readFile(new URL('./dist/' + file[0],import.meta.url));

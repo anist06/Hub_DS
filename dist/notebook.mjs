@@ -17,6 +17,7 @@ function inline(value,parent) {
 export function renderMarkdown(markdown,parent) {
   let list;
   let code;
+  let math;
   for (const line of markdown.split('\n')) {
     if (line.startsWith('```')) {
       if (code) code = null;
@@ -24,6 +25,19 @@ export function renderMarkdown(markdown,parent) {
       continue;
     }
     if (code) { code.textContent += line + '\n'; continue; }
+    if (math) {
+      math.element.textContent += '\n' + line;
+      if (line.includes(math.end)) math = null;
+      continue;
+    }
+    const display = line.trimStart().match(/^(\$\$|\\\[)/);
+    if (display) {
+      list = null;
+      const end = display[1] === '$$' ? '$$' : '\\]';
+      const element = add('div',line,parent,'notebook-math');
+      if (!line.trimStart().slice(display[1].length).includes(end)) math = {element,end};
+      continue;
+    }
     const bullet = line.match(/^\s*([-*]|\d+\.)\s+(.+)$/);
     if (bullet) {
       const type = /\d/.test(bullet[1]) ? 'ol' : 'ul';
@@ -36,6 +50,11 @@ export function renderMarkdown(markdown,parent) {
     if (heading) inline(heading[1],add('h4','',parent));
     else if (line.trim()) inline(line,add('p','',parent));
   }
+  globalThis.renderMathInElement?.(parent,{
+    delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},
+      {left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],
+    throwOnError:false,trust:false,maxExpand:200,maxSize:20,
+  });
 }
 
 export function mountNotebook(unit,parent) {

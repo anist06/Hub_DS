@@ -214,6 +214,19 @@ function kkt(source, application) {
 export const courseNotes = {
   ...passages,
   smsau23:[...regularization.smsau23,...passages.smsau23],
+  smsbu28:[...passages.smsbu28,{
+    id:'markov-stationarity',
+    aliases:['stationnaire','stationnarité','loi invariante','distribution invariante'],
+    source:'Markov chains · TD1.pdf, p. 1, ex. 2 et p. 3, ex. 11 · complément de cours : Berkeley, Stat 205B, leçon 4',
+    text:'Une distribution stationnaire ou invariante est une probabilité pi qui vérifie pi P = pi. Si la chaîne homogène est initialisée selon pi, chaque état X_n a la même loi pi et le processus est stationnaire. Une trajectoire peut changer d’état. Dans le TD la loi stationnaire à deux états est (beta, alpha) divisée par alpha+beta lorsque cette somme est positive.',
+    markdown:[
+      '### Chaîne de Markov stationnaire',
+      'Pour une chaîne de Markov homogène de matrice de transition $P$, une **loi stationnaire** est une distribution $\\pi$ telle que',
+      '$$\\pi P = \\pi.$$',
+      'Si la chaîne démarre avec cette loi, $X_n$ a la même distribution $\\pi$ à chaque instant. Les états visités peuvent changer : c’est leur **distribution** qui reste stable.',
+      '**Exemple du TD.** Pour deux états, avec des probabilités de changement $\\alpha$ et $\\beta$, la loi stationnaire est $\\pi=(\\beta,\\alpha)/(\\alpha+\\beta)$ si $\\alpha+\\beta>0$.',
+    ].join('\n\n'),
+  }],
   smsbu27:[kkt('Optimisation M1 · M1DS_optimization_classnotes.pdf, p. 39 du PDF · théorème 5.6'),...passages.smsbu27],
   'm2-svm':[kkt('Mathématiques SD 2 · M2DS_MathSD2_cours.pdf, p. 17–18 du PDF · théorèmes 2.6 et 2.8 ; TP1, p. 2',
     'Dans le TP SVM, la complémentarité aide à montrer que seuls les vecteurs de support interviennent dans le calcul du séparateur.'),...passages['m2-svm']],
