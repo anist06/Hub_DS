@@ -24,7 +24,10 @@ for (const difficulty of [1,2,3]) {
   assert.ok(replay.slice(0,2).every(card => !previous.includes(card.id)));
   assert.equal(new Set(replay.map(card => card.id)).size,7);
 }
-assert.equal(canAdvance(4,4),false);
+assert.equal(canAdvance(0,0),false);
+assert.equal(canAdvance(1,1),true);
+assert.equal(canAdvance(4,4),true);
+assert.equal(canAdvance(3,4),false);
 assert.equal(canAdvance(4,5),false);
 assert.equal(canAdvance(5,5),true);
 assert.equal(canAdvance(17,20),true);

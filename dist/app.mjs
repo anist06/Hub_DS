@@ -97,10 +97,15 @@ function save(card, activity, correct) {
 function configureQuiz(panel, suggested = 1, preferredCount = 5) {
   const form = node('form','',panel,'quiz-setup');
   node('h3','Préparer le quiz',form);
-  const levelLabel = node('label','Difficulté',form);
-  const level = node('select','',levelLabel);
-  const countLabel = node('label','Nombre de questions',form);
-  const count = node('select','',countLabel);
+  function field(label, id) {
+    const group = node('div','',form,'quiz-field');
+    node('label',label,group).htmlFor = id;
+    const select = node('select','',group);
+    select.id = id;
+    return select;
+  }
+  const level = field('Difficulté','quiz-difficulty');
+  const count = field('Nombre de questions','quiz-count');
   difficulties.forEach((name, position) => {
     const value = position + 1;
     const available = quizPool(course,progress,value).length;
@@ -157,12 +162,19 @@ function render(focus = false) {
     const replay = quizPool(course,progress,quizLevel,previous);
     const unseen = replay.length - total;
     node('p',score + ' % · ' + difficulties[quizLevel - 1],panel);
-    if (!canAdvance(sessionCorrect,total)) node('p','Pour passer au niveau supérieur : au moins 85 % sur 5 questions ou plus.',panel);
+    const hasNextLevel = quizPool(course,progress,nextLevel).length > 0;
+    const qualified = canAdvance(sessionCorrect,total);
+    if (hasNextLevel && !qualified) {
+      node('p','Pour monter de niveau, réussis un sans-faute ou obtiens au moins 85 % sur 5 questions ou plus.',panel);
+    }
+    if (sessionCorrect === total && !hasNextLevel) {
+      node('p','Sans-faute ! Tu as atteint le niveau le plus élevé disponible dans ce cours.',panel);
+    }
     if (unseen < total) {
       node('p',unseen ? unseen + ' nouvelle(s) question(s) disponible(s) dans cette banque.' : 'Toutes les questions de ce niveau ont été vues dans ce quiz.',panel);
     }
     const actions = node('div','',panel,'actions');
-    if (canAdvance(sessionCorrect,total) && quizPool(course,progress,nextLevel).length) {
+    if (qualified && hasNextLevel) {
       button('Passer au niveau supérieur',actions,() => {
         start('quiz');
         panel.replaceChildren();

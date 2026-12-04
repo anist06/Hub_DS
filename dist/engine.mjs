@@ -47,5 +47,5 @@ export function quizPool(course, state, difficulty, previous = []) {
 }
 
 export function canAdvance(correct, total) {
-  return total >= 5 && correct * 100 >= 85 * total;
+  return total > 0 && (correct === total || (total >= 5 && correct * 100 >= 85 * total));
 }

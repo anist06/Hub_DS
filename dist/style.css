@@ -144,8 +144,16 @@ aside, .workspace { background: var(--paper); border: 1px solid var(--line); bor
 .source { overflow-wrap: anywhere; }
 #status { margin: 12px 0 0; font-weight: 650; color: var(--green); }
 .xp-gain { padding: .18em .55em; background: #fce4b5; border-radius: 5px; display: inline-block; }
-.quiz-setup { max-width: 440px; display: grid; gap: 12px; }
-.quiz-setup select { margin-top: 4px; }
+.quiz-setup { width: 100%; max-width: 480px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.quiz-setup .quiz-field { min-width: 0; }
+.quiz-setup select {
+  display: block;
+  min-height: 46px;
+  min-width: 0;
+  max-width: 100%;
+  line-height: normal;
+  padding: 9px 30px 9px 12px;
+}
 .quiz-setup button { justify-self: start; }
 .orientation { margin-top: 24px; }
 #orientation-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 12px; }
@@ -161,7 +169,7 @@ aside, .workspace { background: var(--paper); border: 1px solid var(--line); bor
   button:active:not(:disabled) { transform: translate(1px,2px); box-shadow: none; }
   .intro-copy { animation: paper-in 420ms ease-out both; }
   .scorecard { animation: paper-in 420ms 80ms ease-out both; }
-  .study > h3, .study > form { animation: paper-in 290ms ease-out both; }
+  .study > h3 { animation: paper-in 290ms ease-out both; }
   .answer-reveal { transform-origin: 50% 0; animation: turn-card 320ms ease-out both; }
   .xp-gain { animation: ink-stamp 300ms ease-out both; }
   #targeted:not([hidden]), #free:not([hidden]) { animation: paper-in 250ms ease-out both; }
