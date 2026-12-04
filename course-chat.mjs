@@ -13,15 +13,16 @@ function abstain(trace, markdown = 'Je n’ai pas trouvé de passage suffisammen
 export async function answerCourse(course, question, {write, review} = {}) {
   const corpus = course.cards.map(card => ({
     id:card.id, source:card.source ?? course.source,
-    text:card.question + ' ' + card.answer, excerpt:card.answer,
+    text:card.question + ' ' + card.answer, excerpt:card.answer, prompt:card.question,
   }));
   let hits = rankPassages(corpus,question).slice(0,4);
   const trace = [{action:'recherche BM25',passages:hits.map(({id}) => id)}];
   if (!hits.length) return abstain(trace);
   if (!write || !review) {
+    hits = hits.filter(hit => hit.score >= hits[0].score * 0.35);
     return {
       mode:'extraits',
-      markdown:'### Extraits à consulter\n\n' + hits.map(item => '- ' + item.excerpt).join('\n'),
+      markdown:'### Extraits à consulter\n\n' + hits.map(item => '- **' + item.prompt + '** ' + item.excerpt).join('\n'),
       sources:hits.map(({id,source}) => ({id,source})), trace,
     };
   }
