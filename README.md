@@ -1,0 +1,28 @@
+# Hub Révision
+
+Anis TALBI · Gildas ADJAHOSSOU · Mamadou NDIAGNE · quatrième nom à renseigner.
+
+Un étudiant révise le cours LLM & Data Science par matière. Les erreurs remontent en tête de la prochaine session. Le quiz propose une remédiation ciblée et l'XP valorise les réussites par matière.
+
+## Démarrer
+
+Avec Node.js 22 ou supérieur, lancer `node serve.mjs`, puis ouvrir http://127.0.0.1:4173. Aucune dépendance à installer. Lancer `node eval.mjs` pour reproduire les vérifications.
+
+La progression est enregistrée dans le navigateur sur le poste courant. Les flashcards fonctionnent en auto-évaluation. La première réussite donne 10 XP par flashcard et 20 XP par question de quiz. Une répétition ne rapporte pas une seconde récompense. Les réussites décalent l'échéance de 1, 2, 4 puis 7 jours. Une erreur rend la notion immédiatement prioritaire.
+
+## Kit et capitalisation
+
+- **Knowledge** · Dix cartes initiales et leurs supports de cours dans `dist/knowledge.mjs`. Les chemins des PDF renvoient au dépôt du cours.
+- **Skill** · `skills/revision-coach.md` décrit la sélection, la remédiation et la revue des nouvelles cartes.
+- **Tools** · Le moteur sélectionne, corrige, planifie et comptabilise. Le contrôle auteur valide le format, la présence de la réponse de référence et l'unicité des options.
+- **Capitalisation** · Les erreurs, échéances et récompenses occupent des enregistrements versionnés, liés aux identifiants stables de la matière et de la notion. Les propositions de quiz sont des brouillons revus à la main avant ajout au corpus.
+
+Pour générer un brouillon, renseigner GEMINI_API_KEY et GEMINI_MODEL dans l'environnement, puis lancer `node author.mjs rag bm25`. L'outil retrouve la fiche de la notion par identifiant, la transmet avec le skill, contrôle le JSON et permet une correction après rejet. Deux tentatives au maximum. Seules les données pédagogiques de la fiche sont envoyées. Ajouter le brouillon au corpus après revue de la question, des sources et des distracteurs.
+
+## Évaluation et démo
+
+Sur dix scénarios déterministes, chaque notion est tour à tour posée comme erreur connue. L'ordre fixe présente la notion attendue en premier dans 5 cas sur 10, contre 10 sur 10 pour l'ordre adaptatif. Ce test contrôle la règle de priorisation. Il ne mesure pas un gain d'apprentissage.
+
+Le test auteur injecte un brouillon contenant deux options identiques. En un passage il est bloqué. La deuxième tentative reçoit le diagnostic et produit un brouillon acceptable pour revue. Ce scénario simulé n'utilise aucun appel API. Le mode Gemini demande un essai réel et une mesure de temps, qualité et coût avant le rendu final. La recherche s'effectue par identifiant et l'état de maîtrise repose sur des règles. Les embeddings, la recherche sémantique et l'entraînement d'un classifieur restent à intégrer si leur apport peut être mesuré.
+
+Démo de six minutes : choisir RAG, rater BM25, ouvrir la carte de remédiation, relancer une session et vérifier la priorité. Réussir un quiz dans un autre cours pour montrer l'XP distincte. Terminer avec les résultats reproductibles et la trace auteur.

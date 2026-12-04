@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import { courses } from './dist/knowledge.mjs';
+import { DAY, initial, nextCards, record, xp, readProgress } from './dist/engine.mjs';
+import { author, checkDraft } from './author.mjs';
+
+const start = performance.now();
+let baseline = 0;
+let adaptive = 0;
+for (const course of courses) {
+  for (const card of course.cards) assert.equal(checkDraft({question:card.question,options:card.options},card),null);
+  for (const target of course.cards) {
+    const missed = record(initial(),course.id,target.id,'quiz',false,0).state;
+    baseline += Number(course.cards[0].id === target.id);
+    adaptive += Number(nextCards(course,missed,0)[0].id === target.id);
+    const first = record(missed,course.id,target.id,'quiz',true,1);
+    assert.equal(first.gained,20);
+    assert.equal(first.state.cards[course.id + '/' + target.id].due,DAY + 1);
+    assert.equal(record(first.state,course.id,target.id,'quiz',true,2).gained,0);
+    assert.equal(xp(first.state,course.id),20);
+    assert.equal(xp(first.state,courses.find(item => item.id !== course.id).id),0);
+    assert.deepEqual(readProgress({getItem:() => JSON.stringify(first.state)}),first.state);
+  }
+}
+const course = courses[0];
+const card = course.cards[0];
+const simulated = ({feedback}) => ({question:card.question, options:feedback ? card.options : [card.answer,card.answer,'Autre']});
+assert.equal((await author(course,card,simulated,1)).status,'blocked');
+const revised = await author(course,card,simulated);
+assert.equal(revised.status,'review');
+assert.equal(revised.trace.length,2);
+assert.equal(revised.trace[0].feedback,'Options dupliquées.');
+assert.equal(revised.trace[1].feedback,null);
+console.log(JSON.stringify({scenarios:10, staticOrder:baseline, adaptiveOrder:adaptive,
+  authorOneAttempt:'blocked', authorTwoAttempts:'review', elapsedMs:performance.now()-start, apiCalls:0},null,2));

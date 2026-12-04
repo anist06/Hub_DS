@@ -1,0 +1,20 @@
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+
+const files = new Map([
+  ['/', ['index.html','text/html']], ['/style.css',['style.css','text/css']],
+  ...['app','engine','knowledge'].map(name => ['/' + name + '.mjs',[name + '.mjs','text/javascript']]),
+]);
+
+createServer(async (req,res) => {
+  const file = files.get(req.url);
+  if (!file || req.method !== 'GET') return res.writeHead(404).end();
+  try {
+    const body = await readFile(new URL('./dist/' + file[0],import.meta.url));
+    res.writeHead(200,{'Content-Type':file[1] + '; charset=utf-8','X-Content-Type-Options':'nosniff'}).end(body);
+  } catch {
+    res.writeHead(500).end();
+  }
+}).listen(Number(process.env.PORT ?? 4173),'127.0.0.1',() => {
+  console.log('Hub Révision http://127.0.0.1:' + (process.env.PORT ?? 4173));
+});
