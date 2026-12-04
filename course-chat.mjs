@@ -111,7 +111,14 @@ export async function handleCourseChat(req,res) {
       return send(200,abstain([],'Cette question relève des modalités administratives. Ce carnet répond aux questions portant sur le contenu pédagogique de l’UE.'));
     }
     const model = geminiConfigured() ? {write:gemini,review:gemini} : {};
-    return send(200,await answerCourse(course,question,model));
+    try {
+      return send(200,await answerCourse(course,question,model));
+    } catch (error) {
+      if (!model.write) throw error;
+      const fallback = await answerCourse(course,question);
+      fallback.trace.push({action:'Gemini indisponible · réponse locale'});
+      return send(200,fallback);
+    }
   } catch {
     return send(502,{error:'La réponse n’a pas pu être vérifiée. Réessaie dans un instant.'});
   } finally { busy = false; }
