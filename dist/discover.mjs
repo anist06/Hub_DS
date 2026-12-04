@@ -1,6 +1,6 @@
 import { orientation, programme, units } from './master.mjs';
 
-export function initDiscovery(openPractice) {
+export function initDiscovery({openPractice, openQuiz, resetQuiz}) {
   const id = name => document.getElementById(name);
   const select = id('unit-select');
   const details = id('unit-details');
@@ -21,6 +21,7 @@ export function initDiscovery(openPractice) {
   }
 
   function view(targeted) {
+    if (!targeted) resetQuiz();
     panel.hidden = !targeted;
     free.hidden = targeted;
     catalogTab.setAttribute('aria-pressed',targeted);
@@ -36,6 +37,7 @@ export function initDiscovery(openPractice) {
   }
 
   select.addEventListener('change',() => {
+    resetQuiz();
     details.replaceChildren();
     const unit = units.find(item => item.code === select.value);
     if (!unit) return;
@@ -44,7 +46,18 @@ export function initDiscovery(openPractice) {
     link('Consulter la maquette AMU',programme.source,details);
     if (unit.practice) {
       add('p',unit.support ? 'Support partiel · ' + unit.support : 'Des cartes de démonstration sont disponibles sur une notion liée.',details);
-      const action = add('button','Ouvrir les cartes associées',details);
+      const actions = add('div','',details);
+      actions.className = 'actions unit-actions';
+      if (unit.support) {
+        const quiz = add('button','Lancer le quiz de cette UE',actions);
+        quiz.type = 'button';
+        quiz.className = 'primary';
+        quiz.onclick = () => openQuiz(unit.practice);
+      } else {
+        add('p','Quiz de cette UE en attente du support de cours.',details);
+      }
+      const action = add('button','Ouvrir les cartes associées',actions);
+      action.type = 'button';
       action.onclick = () => { view(false); openPractice(unit.practice); };
     } else {
       add('p','Support de cours à intégrer pour proposer les cartes et le quiz de cette UE.',details);

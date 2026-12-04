@@ -41,6 +41,7 @@
       <label for="unit-select">UE du parcours Data Science</label>
       <select id="unit-select"><option value="">Sélectionner une UE</option></select>
       <div id="unit-details"></div>
+      <div id="targeted-study"></div>
     </section>
     <div id="free">
       <nav id="tracks" class="modes discipline-modes" aria-label="Disciplines"></nav>
@@ -57,12 +58,14 @@
           <div class="modes activity-modes" aria-label="Activité">
             <button id="cards">Flashcards</button><button id="quiz">Quiz</button>
           </div>
+          <div id="free-study"><div id="study-session">
           <div class="session-progress">
             <label for="session-progress" id="session-label">Objectif de séance</label>
             <progress id="session-progress" max="1" value="0"></progress>
           </div>
           <div class="study" id="study"></div>
           <p id="status" role="status"></p>
+          </div></div>
         </section>
       </div>
     </div>

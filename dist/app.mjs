@@ -12,6 +12,7 @@ let remediation;
 let sessionCorrect;
 let sessionXp;
 let quizLevel = 1;
+let freeSession;
 
 function node(tag, value, parent, className) {
   const element = document.createElement(tag);
@@ -232,5 +233,27 @@ function render(focus = false) {
 }
 byId('cards').onclick = () => start('card');
 byId('quiz').onclick = () => start('quiz');
-initDiscovery(practice => { course = courses.find(item => item.id === practice); start(mode); byId('course-title').tabIndex = -1; byId('course-title').focus(); });
+initDiscovery({
+  openPractice(practice) {
+    course = courses.find(item => item.id === practice);
+    start(mode);
+    const heading = byId('course-title');
+    heading.tabIndex = -1;
+    heading.focus();
+  },
+  openQuiz(practice) {
+    freeSession ??= {course, mode};
+    course = courses.find(item => item.id === practice);
+    byId('targeted-study').append(byId('study-session'));
+    start('quiz');
+    byId('study').querySelector('select')?.focus();
+  },
+  resetQuiz() {
+    if (!freeSession) return;
+    ({course, mode} = freeSession);
+    freeSession = null;
+    byId('free-study').append(byId('study-session'));
+    start(mode);
+  },
+});
 start(mode);

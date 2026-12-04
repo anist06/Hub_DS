@@ -151,7 +151,9 @@ aside, .workspace { background: var(--paper); border: 1px solid var(--line); bor
 #orientation-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 12px; }
 #orientation-cards article { background: #f3ead7; border: 1px solid #d9c9ae; padding: 14px; border-radius: 10px; }
 #orientation-cards h3 { margin: 0 0 8px; }
-#unit-details:empty { display: none; }
+#unit-details:empty, #targeted-study:empty { display: none; }
+.unit-actions { margin-top: 12px; }
+#targeted-study { margin-top: 20px; }
 
 @media (prefers-reduced-motion: no-preference) {
   button { transition: transform 110ms ease, box-shadow 110ms ease, background-color 140ms ease; }

@@ -11,6 +11,10 @@ assert.equal(new Set(units.map(unit => unit.code)).size,units.length);
 assert.ok([1,2,3,4].every(semester => units.some(unit => unit.semester === semester)));
 assert.ok(units.every(unit => !unit.practice || courses.some(course => course.id === unit.practice)));
 assert.equal(orientation.length,4);
+for (const unit of units.filter(unit => unit.support)) {
+  const pack = courses.find(course => course.id === unit.practice);
+  assert.ok(pack?.cards.length && pack.cards.every(card => card.source));
+}
 const sqlCourse = courses.find(course => course.id === 'smsau26');
 for (const difficulty of [1,2,3]) {
   const pool = quizPool(sqlCourse,initial(),difficulty);
