@@ -1,6 +1,6 @@
 # Hub_DS
 
-Anis TALBI · Gildas ADJAHOSSOU · Mamadou NDIAGNE · Adam ZEGGAI.
+Adam ZEGGAI · Anis TALBI · Gildas adjahoussou · Mamadou NDIAGNE.
 
 Hub_DS aide les étudiants du master Data Science à réviser par UE. Ils peuvent ouvrir des cartes, lancer un quiz avec correction et XP, ou poser une question et consulter la réponse sourcée dans le carnet.
 
