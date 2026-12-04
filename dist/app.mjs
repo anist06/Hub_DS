@@ -13,6 +13,10 @@ let sessionCorrect;
 let sessionXp;
 let quizLevel = 1;
 let freeSession;
+let generatedQuiz = false;
+const generation = await fetch('/api/quiz/status', {signal:AbortSignal.timeout(2500)})
+  .then(response => response.ok ? response.json() : {})
+  .catch(() => ({}));
 
 function node(tag, value, parent, className) {
   const element = document.createElement(tag);
@@ -32,6 +36,7 @@ function button(label, parent, action, primary = false) {
 function start(activity, questions = null) {
   mode = activity;
   queue = activity === 'card' ? nextCards(course, progress) : questions;
+  if (!questions) generatedQuiz = false;
   index = 0;
   remediation = false;
   sessionCorrect = 0;
@@ -94,9 +99,19 @@ function save(card, activity, correct) {
   navigation();
 }
 
-function configureQuiz(panel, suggested = 1, preferredCount = 5) {
+function configureQuiz(panel, suggested = 1, preferredCount = 5, useGeneration = false, previous = []) {
   const form = node('form','',panel,'quiz-setup');
   node('h3','Préparer le quiz',form);
+  let live;
+  if (generation.enabled) {
+    const source = node('label','',form,'quiz-source');
+    live = node('input','',source);
+    live.type = 'checkbox';
+    live.checked = useGeneration;
+    node('span','Générer des questions avec Gemini',source);
+  } else {
+    node('p','Banque locale · configure Gemini sur le serveur pour générer de nouvelles questions.',form,'source');
+  }
   function field(label, id, onPick) {
     const menu = node('details','',form,'quiz-field');
     menu.id = id;
@@ -141,29 +156,66 @@ function configureQuiz(panel, suggested = 1, preferredCount = 5) {
   const level = field('Difficulté','quiz-difficulty',updateCount);
   const count = field('Nombre de questions','quiz-count');
   const availability = node('p','',form,'source');
-  const levels = difficulties.map((name, position) => {
+  function updateLevels(suggestion) {
+    const levels = difficulties.map((name, position) => {
     const value = position + 1;
     const available = quizPool(course,progress,value).length;
-    return {value, label:name, available};
-  }).filter(option => option.available);
-  const first = levels[0];
-  if (!first) return;
-  const initialLevel = levels.some(option => option.value === suggested) ? suggested : first.value;
-  level.setOptions(levels,initialLevel);
+      return {value, label:name, available};
+    }).filter(option => live?.checked || option.available);
+    const first = levels[0];
+    if (!first) return;
+    const initialLevel = levels.some(option => option.value === suggestion) ? suggestion : first.value;
+    level.setOptions(levels,initialLevel);
+    updateCount();
+  }
 
   function updateCount() {
-    const available = quizPool(course,progress,level.value).length;
-    availability.textContent = available === 1 ? '1 question disponible à ce niveau.' : available + ' questions disponibles à ce niveau.';
+    const available = live?.checked ? generation.max : quizPool(course,progress,level.value).length;
+    availability.textContent = live?.checked
+      ? 'Questions générées à partir des fiches de ce cours. Les réponses peuvent nécessiter une vérification.'
+      : available === 1 ? '1 question disponible à ce niveau.' : available + ' questions disponibles à ce niveau.';
     const options = Array.from({length:available},(_,index) => ({value:index + 1,label:String(index + 1)}));
     count.setOptions(options,Math.min(preferredCount,available));
   }
-  updateCount();
+  updateLevels(suggested);
+  if (live) live.onchange = () => updateLevels(level.value);
   const launch = node('button','Lancer le quiz',form,'primary');
   launch.type = 'submit';
-  form.onsubmit = event => {
+  form.onsubmit = async event => {
     event.preventDefault();
-    quizLevel = Number(level.value);
-    const questions = quizPool(course,progress,quizLevel).slice(0,Number(count.value));
+    if (launch.disabled) return;
+    const difficulty = level.value;
+    const length = count.value;
+    const useLive = Boolean(live?.checked);
+    let questions;
+    if (useLive) {
+      launch.disabled = true;
+      availability.textContent = 'Gemini prépare les questions de ce cours…';
+      try {
+        const response = await fetch('/api/quiz',{
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({courseId:course.id,difficulty,count:length,exclude:previous}),
+          signal:AbortSignal.timeout(30000),
+        });
+        const result = await response.json();
+        if (!form.isConnected) return;
+        if (!response.ok) {
+          availability.textContent = result.error ?? 'La génération a échoué.';
+          return;
+        }
+        questions = result.questions;
+      } catch {
+        if (form.isConnected) availability.textContent = 'Génération indisponible. Réessaie ou utilise la banque locale.';
+        return;
+      } finally {
+        launch.disabled = false;
+      }
+    } else {
+      questions = quizPool(course,progress,difficulty).slice(0,length);
+    }
+    quizLevel = difficulty;
+    generatedQuiz = useLive;
     start('quiz',questions);
     panel.querySelector('h3')?.focus();
   };
@@ -196,7 +248,7 @@ function render(focus = false) {
     const replay = quizPool(course,progress,quizLevel,previous);
     const unseen = replay.length - total;
     node('p',score + ' % · ' + difficulties[quizLevel - 1],panel);
-    const hasNextLevel = quizPool(course,progress,nextLevel).length > 0;
+    const hasNextLevel = nextLevel <= difficulties.length && (generatedQuiz || quizPool(course,progress,nextLevel).length > 0);
     const qualified = canAdvance(sessionCorrect,total);
     if (hasNextLevel && !qualified) {
       node('p','Pour monter de niveau, réussis un sans-faute ou obtiens au moins 85 % sur 5 questions ou plus.',panel);
@@ -204,20 +256,28 @@ function render(focus = false) {
     if (sessionCorrect === total && !hasNextLevel) {
       node('p','Sans-faute ! Tu as atteint le niveau le plus élevé disponible dans ce cours.',panel);
     }
-    if (unseen < total) {
+    if (!generatedQuiz && unseen < total) {
       node('p',unseen ? unseen + ' nouvelle(s) question(s) disponible(s) dans cette banque.' : 'Toutes les questions de ce niveau ont été vues dans ce quiz.',panel);
     }
     const actions = node('div','',panel,'actions');
     if (qualified && hasNextLevel) {
       button('Passer au niveau supérieur',actions,() => {
+        const live = generatedQuiz;
         start('quiz');
         panel.replaceChildren();
-        configureQuiz(panel,nextLevel,total);
+        configureQuiz(panel,nextLevel,total,live);
         panel.querySelector('.quiz-field summary')?.focus();
       },true);
     }
+    const queueBeforeReplay = queue.map(item => item.question);
     button('Rejouer au même niveau',actions,() => {
-      start('quiz',replay.slice(0,total));
+      if (generatedQuiz) {
+        start('quiz');
+        panel.replaceChildren();
+        configureQuiz(panel,quizLevel,total,true,queueBeforeReplay);
+      } else {
+        start('quiz',replay.slice(0,total));
+      }
       panel.querySelector('h3')?.focus();
     },!actions.children.length);
     button('Choisir un autre quiz',actions,() => {
@@ -228,6 +288,7 @@ function render(focus = false) {
     return;
   }
   node('p',remediation ? 'CARTE À REVOIR' : (mode === 'quiz' ? difficulties[quizLevel - 1] + ' · ' : '') + (index + 1) + ' / ' + queue.length,panel,'tag');
+  if (generatedQuiz) node('p','Question générée · Gemini',panel,'source');
   const prompt = node('h3',card.question,panel);
   prompt.tabIndex = -1;
   if (focus) prompt.focus();

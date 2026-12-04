@@ -3,8 +3,18 @@ import assert from 'node:assert/strict';
 import { courses, tracks } from './dist/knowledge.mjs';
 import { canAdvance, quizPool, DAY, initial, nextCards, record, xp, readProgress } from './dist/engine.mjs';
 import { author, checkDraft } from './author.mjs';
+import { generateQuiz } from './quiz-api.mjs';
 
 const start = performance.now();
+const testedCourse = courses.find(course => course.id === 'smsau23');
+let generationAttempts = 0;
+const generated = await generateQuiz(testedCourse,3,1,[],async input => {
+  const anchor = input.sources[0];
+  if (++generationAttempts === 1) return {questions:[{anchorId:'autre-ue'}]};
+  return {questions:[{anchorId:anchor.id,question:'Quel principe justifie l’approche du diagnostic sur cet exemple ?',options:anchor.options}]};
+});
+assert.equal(generationAttempts,2);
+assert.ok(testedCourse.cards.some(card => card.id === generated[0].id && card.answer === generated[0].answer));
 assert.equal(new Set(courses.map(course => course.id)).size,courses.length);
 assert.ok(tracks.every(track => courses.some(course => course.track === track.id)));
 assert.equal(new Set(units.map(unit => unit.code)).size,units.length);

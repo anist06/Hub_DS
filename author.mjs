@@ -26,7 +26,11 @@ export async function author(course, card, propose, budget = 2) {
   return {status:'blocked',trace};
 }
 
-async function gemini(input) {
+export function geminiConfigured() {
+  return Boolean(process.env.GEMINI_API_KEY && /^[a-z0-9.-]+$/.test(process.env.GEMINI_MODEL ?? ''));
+}
+
+export async function gemini(input, instruction = 'Crée un brouillon de quiz à partir de la fiche. Retourne un objet JSON avec question et options (trois chaînes) et conserve exactement la bonne réponse. Corrige le défaut indiqué dans feedback.') {
   const model = process.env.GEMINI_MODEL;
   const key = process.env.GEMINI_API_KEY;
   if (!key || !model || !/^[a-z0-9.-]+$/.test(model)) throw new Error('Configurer GEMINI_API_KEY et GEMINI_MODEL.');
@@ -34,7 +38,7 @@ async function gemini(input) {
     method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},
     signal:AbortSignal.timeout(10000),
     body:JSON.stringify({
-      systemInstruction:{parts:[{text:'Crée un brouillon de quiz à partir de la fiche. Retourne un objet JSON avec question et options (trois chaînes) et conserve exactement la bonne réponse. Corrige le défaut indiqué dans feedback.'}]},
+      systemInstruction:{parts:[{text:instruction}]},
       contents:[{parts:[{text:JSON.stringify(input)}]}],
       generationConfig:{responseMimeType:'application/json',temperature:0},
     }),

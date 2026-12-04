@@ -43,3 +43,11 @@ Pour envoyer le projet vers un dépôt Git vide :
 
     git remote add origin URL_DU_DEPOT
     git push -u origin main
+
+## Générer un quiz depuis le Hub
+
+La banque locale fonctionne hors ligne. Pour activer la génération dans les quiz, créer un fichier local .env avec GEMINI_API_KEY et GEMINI_MODEL et démarrer avec :
+
+    node --env-file=.env serve.mjs
+
+Cocher « Générer des questions avec Gemini » dans la préparation du quiz. Ce mode propose les trois niveaux et jusqu'à sept questions pour chaque cours doté de fiches. En visite ciblée, une UE doit être liée à son propre support. Le serveur recherche les passages dans les fiches et notes embarquées du cours choisi, puis transmet le contexte à Gemini. Les options sont contrôlées et la réponse est ancrée à une fiche existante. Les questions générées sont identifiées comme telles dans le quiz et ne modifient pas la banque locale.

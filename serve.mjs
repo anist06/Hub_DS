@@ -1,5 +1,6 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
+import { handleQuizRequest } from './quiz-api.mjs';
 
 const files = new Map([
   ['/', ['index.html','text/html']], ['/style.css',['style.css','text/css']],
@@ -7,6 +8,7 @@ const files = new Map([
 ]);
 
 createServer(async (req,res) => {
+  if (await handleQuizRequest(req,res)) return;
   const file = files.get(req.url);
   if (!file || req.method !== 'GET') return res.writeHead(404).end();
   try {
