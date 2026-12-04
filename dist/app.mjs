@@ -97,32 +97,59 @@ function save(card, activity, correct) {
 function configureQuiz(panel, suggested = 1, preferredCount = 5) {
   const form = node('form','',panel,'quiz-setup');
   node('h3','Préparer le quiz',form);
-  function field(label, id) {
-    const group = node('div','',form,'quiz-field');
-    node('label',label,group).htmlFor = id;
-    const select = node('select','',group);
-    select.id = id;
-    return select;
+  function field(label, id, onPick) {
+    const menu = node('details','',form,'quiz-field');
+    menu.id = id;
+    const summary = node('summary','',menu);
+    node('span',label,summary,'quiz-field-label');
+    const selected = node('strong','',summary);
+    const choices = node('div','',menu,'quiz-field-options');
+    choices.setAttribute('role','group');
+    choices.setAttribute('aria-label',label);
+    menu.addEventListener('keydown',event => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        summary.focus();
+      }
+    });
+    let value;
+    return {
+      get value() { return value; },
+      setOptions(options, current) {
+        value = current;
+        selected.textContent = options.find(option => option.value === current).label;
+        choices.replaceChildren();
+        for (const option of options) {
+          const choice = button(option.label,choices,() => {
+            this.setOptions(options,option.value);
+            menu.open = false;
+            summary.focus();
+            onPick?.();
+          });
+          choice.disabled = option.disabled ?? false;
+          choice.setAttribute('aria-pressed',option.value === current);
+        }
+      },
+    };
   }
-  const level = field('Difficulté','quiz-difficulty');
+
+  const level = field('Difficulté','quiz-difficulty',updateCount);
   const count = field('Nombre de questions','quiz-count');
-  difficulties.forEach((name, position) => {
+  const levels = difficulties.map((name, position) => {
     const value = position + 1;
     const available = quizPool(course,progress,value).length;
-    const option = node('option',name + ' · ' + available,level);
-    option.value = value;
-    option.disabled = !available;
+    return {value, label:name + ' · ' + (available || 'indisponible'), disabled:!available};
   });
-  const first = Array.from(level.options).find(option => !option.disabled);
+  const first = levels.find(option => !option.disabled);
   if (!first) return;
-  level.value = quizPool(course,progress,suggested).length ? suggested : first.value;
+  const initialLevel = levels.some(option => option.value === suggested && !option.disabled) ? suggested : first.value;
+  level.setOptions(levels,initialLevel);
+
   function updateCount() {
-    const available = quizPool(course,progress,Number(level.value)).length;
-    count.replaceChildren();
-    for (let number = 1; number <= available; number++) node('option',String(number),count).value = number;
-    count.value = Math.min(preferredCount,available);
+    const available = quizPool(course,progress,level.value).length;
+    const options = Array.from({length:available},(_,index) => ({value:index + 1,label:String(index + 1)}));
+    count.setOptions(options,Math.min(preferredCount,available));
   }
-  level.onchange = updateCount;
   updateCount();
   const launch = node('button','Lancer le quiz',form,'primary');
   launch.type = 'submit';
@@ -179,7 +206,7 @@ function render(focus = false) {
         start('quiz');
         panel.replaceChildren();
         configureQuiz(panel,nextLevel,total);
-        panel.querySelector('select')?.focus();
+        panel.querySelector('.quiz-field summary')?.focus();
       },true);
     }
     button('Rejouer au même niveau',actions,() => {
@@ -188,7 +215,7 @@ function render(focus = false) {
     },!actions.children.length);
     button('Choisir un autre quiz',actions,() => {
       start('quiz');
-      panel.querySelector('select')?.focus();
+      panel.querySelector('.quiz-field summary')?.focus();
     });
     actions.querySelector('button').focus();
     return;
@@ -258,7 +285,7 @@ initDiscovery({
     course = courses.find(item => item.id === practice);
     byId('targeted-study').append(byId('study-session'));
     start('quiz');
-    byId('study').querySelector('select')?.focus();
+    byId('study').querySelector('.quiz-field summary')?.focus();
   },
   resetQuiz() {
     if (!freeSession) return;
