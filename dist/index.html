@@ -1,14 +1,78 @@
 <!doctype html>
-<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hub Révision</title><link rel="stylesheet" href="style.css">
-<body><header><strong>Hub Révision</strong><span>Master Maths · Stats · Data Science</span></header>
-<main><section class="intro"><p class="tag">PARCOURS DE RÉVISION</p><h1>Une notion à la fois.</h1><p>Choisis une matière, relève le défi du quiz et fais monter ton niveau.</p><div class="dashboard"><div><span class="tag">NIVEAU</span><strong id="level">1</strong></div><div><span class="tag">XP TOTALE</span><strong id="total-xp">0 XP</strong></div><div><span class="tag">À REVOIR</span><strong id="review-count">0</strong></div></div><label for="level-progress" id="level-label">Prochain niveau</label><progress id="level-progress" max="100" value="0"></progress></section>
-<div class="modes" aria-label="Mode de visite"><button id="free-tab">Visite libre</button><button id="targeted-tab">Visite ciblée · UE</button></div>
-<section id="targeted" class="workspace" hidden><h2>Choisir une UE</h2><label for="unit-select">UE du parcours Data Science</label><select id="unit-select"><option value="">Sélectionner une UE</option></select><div id="unit-details"></div></section>
-<div id="free"><nav id="tracks" class="modes" aria-label="Disciplines"></nav>
-<div class="layout"><aside><h2>Mes matières</h2><nav id="courses" aria-label="Cours"></nav></aside>
-<section class="workspace" aria-labelledby="course-title"><div class="top"><div><p class="tag" id="week"></p><h2 id="course-title"></h2></div><strong class="xp" id="xp"></strong></div>
-<div class="modes" aria-label="Activité"><button id="cards">Flashcards</button><button id="quiz">Quiz</button></div>
-<div class="session-progress"><label for="session-progress" id="session-label">Objectif de séance</label><progress id="session-progress" max="1" value="0"></progress></div><div class="study" id="study"></div><p id="status" role="status"></p></section></div></div>
-<section class="workspace orientation"><h2>Master et orientation</h2><p id="programme-summary"></p><p id="programme-source"></p><div id="orientation-cards"></div></section></main>
-<script type="module" src="app.mjs"></script></body></html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hub Révision</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <strong class="wordmark"><span class="mark" aria-hidden="true">✦</span> Hub Révision</strong>
+      <span class="programme">Master Maths · Stats · Data Science</span>
+      <a href="#orientation">Orientation <span aria-hidden="true">↘</span></a>
+    </div>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="welcome">
+      <div class="intro-copy">
+        <h1 id="welcome">On révise<br>ensemble<span> ?</span></h1>
+        <p>Choisis ta matière et avance une question à la fois.</p>
+      </div>
+      <section class="scorecard" aria-labelledby="progress-title">
+        <h2 id="progress-title">Ta progression</h2>
+        <div class="dashboard">
+          <div><strong id="level">1</strong><span>Niveau</span></div>
+          <div><strong id="total-xp">0</strong><span>XP totale</span></div>
+          <div><strong id="review-count">0</strong><span>À revoir</span></div>
+        </div>
+        <label for="level-progress" id="level-label">Prochain niveau</label>
+        <progress id="level-progress" max="100" value="0"></progress>
+      </section>
+    </section>
+
+    <div class="modes visit-modes" aria-label="Mode de visite">
+      <button id="free-tab">Visite libre</button>
+      <button id="targeted-tab">Visite ciblée · UE</button>
+    </div>
+    <section id="targeted" class="workspace" hidden>
+      <h2>Choisir une UE</h2>
+      <label for="unit-select">UE du parcours Data Science</label>
+      <select id="unit-select"><option value="">Sélectionner une UE</option></select>
+      <div id="unit-details"></div>
+    </section>
+    <div id="free">
+      <nav id="tracks" class="modes discipline-modes" aria-label="Disciplines"></nav>
+      <div class="layout">
+        <aside>
+          <h2>Mes matières</h2>
+          <nav id="courses" aria-label="Cours"></nav>
+        </aside>
+        <section class="workspace" aria-labelledby="course-title">
+          <div class="top">
+            <div><p class="tag" id="week"></p><h2 id="course-title"></h2></div>
+            <strong class="xp" id="xp"></strong>
+          </div>
+          <div class="modes activity-modes" aria-label="Activité">
+            <button id="cards">Flashcards</button><button id="quiz">Quiz</button>
+          </div>
+          <div class="session-progress">
+            <label for="session-progress" id="session-label">Objectif de séance</label>
+            <progress id="session-progress" max="1" value="0"></progress>
+          </div>
+          <div class="study" id="study"></div>
+          <p id="status" role="status"></p>
+        </section>
+      </div>
+    </div>
+    <section class="workspace orientation" id="orientation">
+      <h2>Master et orientation</h2>
+      <p id="programme-summary"></p>
+      <p id="programme-source"></p>
+      <div id="orientation-cards"></div>
+    </section>
+  </main>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

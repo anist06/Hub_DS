@@ -42,7 +42,7 @@ function start(activity, questions = null) {
 function navigation() {
   const total = courses.reduce((sum,item) => sum + xp(progress,item.id),0);
   byId('level').textContent = 1 + Math.floor(total / 100);
-  byId('total-xp').textContent = total + ' XP';
+  byId('total-xp').textContent = String(total);
   byId('review-count').textContent = Object.values(progress.cards).filter(card => !card.correct).length;
   byId('level-progress').value = total % 100;
   byId('level-label').textContent = (100 - total % 100) + ' XP avant le prochain niveau';
@@ -87,7 +87,9 @@ function save(card, activity, correct) {
   let status = result.gained ? '+' + result.gained + ' XP' : correct ? 'Révision enregistrée' : 'Notion à retravailler';
   try { localStorage.setItem('hub-revision-v1',JSON.stringify(progress)); }
   catch { status += ' · progression disponible pour cette session'; }
-  byId('status').textContent = status;
+  const feedback = byId('status');
+  feedback.replaceChildren();
+  node('span',status,feedback,result.gained ? 'xp-gain' : undefined);
   navigation();
 }
 
@@ -184,8 +186,9 @@ function render(focus = false) {
   if (focus) prompt.focus();
   const next = () => { index++; remediation = false; render(true); };
   const reveal = () => {
-    node('p',card.answer,panel);
-    node('p',card.source ?? (course.week ? 'Support du cours · ' + course.source : course.source),panel,'source');
+    const answer = node('div','',panel,'answer-reveal');
+    node('p',card.answer,answer);
+    node('p',card.source ?? (course.week ? 'Support du cours · ' + course.source : course.source),answer,'source');
   };
   if (remediation) {
     reveal();
