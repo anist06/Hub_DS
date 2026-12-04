@@ -21,7 +21,10 @@ export function initDiscovery({openPractice, openQuiz, resetQuiz}) {
     const group = add('optgroup','',select);
     group.label = (semester <= 2 ? 'M1' : 'M2') + ' · semestre ' + semester;
     for (const unit of units.filter(item => item.semester === semester)) {
-      add('option',unit.title + ' · ' + unit.code,group).value = unit.code;
+      const label = unit.title + ' · ' + unit.code + (unit.support ? '' : ' · support manquant');
+      const option = add('option',label,group);
+      option.value = unit.code;
+      option.disabled = !unit.support;
     }
   }
 
