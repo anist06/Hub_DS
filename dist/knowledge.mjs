@@ -3,7 +3,7 @@ const llmModules = [
     "id": "tokens",
     "title": "Tokenisation",
     "week": "01",
-    "source": "slides/week_1_intro.pdf",
+    "source": "docs/notes-llm.md",
     "cards": [
       {
         "id": "sous-mots",
@@ -31,7 +31,7 @@ const llmModules = [
     "id": "hf",
     "title": "Hugging Face",
     "week": "02",
-    "source": "slides/week_2_huggingface.pdf",
+    "source": "docs/notes-llm.md",
     "cards": [
       {
         "id": "pipeline",
@@ -59,7 +59,7 @@ const llmModules = [
     "id": "tools",
     "title": "Prompts et outils",
     "week": "03",
-    "source": "slides/week_3_effective_llm_use.pdf",
+    "source": "docs/notes-llm.md",
     "cards": [
       {
         "id": "json",
@@ -87,7 +87,7 @@ const llmModules = [
     "id": "classification",
     "title": "Classification",
     "week": "04",
-    "source": "slides/week_4_classification.pdf",
+    "source": "docs/notes-llm.md",
     "cards": [
       {
         "id": "recall",
@@ -115,7 +115,7 @@ const llmModules = [
     "id": "rag",
     "title": "RAG et recherche",
     "week": "05",
-    "source": "slides/week_5_rag.pdf",
+    "source": "docs/notes-llm.md",
     "cards": [
       {
         "id": "retrieval",

@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
+import { retrieveContext } from './retrieval.mjs';
 import { courses } from './dist/knowledge.mjs';
 
 export function checkDraft(draft, card) {
@@ -13,10 +14,11 @@ export function checkDraft(draft, card) {
 
 export async function author(course, card, propose, budget = 2) {
   const skill = await readFile(new URL('./skills/revision-coach.md',import.meta.url),'utf8');
+  const context = await retrieveContext(course,card);
   const trace = [];
   let feedback = null;
   for (let attempt=1; attempt<=budget; attempt++) {
-    const draft = await propose({skill, course:course.title, source:course.source, card, feedback});
+    const draft = await propose({skill, course:course.title, source:course.source, card, context, feedback});
     feedback = checkDraft(draft,card);
     trace.push({attempt, feedback});
     if (!feedback) return {status:'review', draft, source:course.source, trace};
