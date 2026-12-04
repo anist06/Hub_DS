@@ -35,43 +35,20 @@
       </section>
     </section>
 
-    <div class="modes visit-modes" aria-label="Mode de visite">
-      <button id="free-tab">Visite libre</button>
-      <button id="targeted-tab">Visite ciblée · UE</button>
-    </div>
-    <section id="targeted" class="workspace" hidden>
-      <h2>Choisir une UE</h2>
+    <section id="targeted" class="workspace" aria-labelledby="units-title">
+      <h2 id="units-title">Choisir une UE</h2>
       <label for="unit-select">UE du parcours Data Science</label>
       <select id="unit-select"><option value="">Sélectionner une UE</option></select>
       <div id="unit-details"></div>
-      <div id="targeted-study"></div>
-    </section>
-    <div id="free">
-      <nav id="tracks" class="modes discipline-modes" aria-label="Disciplines"></nav>
-      <div class="layout">
-        <aside>
-          <h2>Mes matières</h2>
-          <nav id="courses" aria-label="Cours"></nav>
-        </aside>
-        <section class="workspace" aria-labelledby="course-title">
-          <div class="top">
-            <div><p class="tag" id="week"></p><h2 id="course-title"></h2></div>
-            <strong class="xp" id="xp"></strong>
-          </div>
-          <div class="modes activity-modes" aria-label="Activité">
-            <button id="cards">Flashcards</button><button id="quiz">Quiz</button>
-          </div>
-          <div id="free-study"><div id="study-session">
-          <div class="session-progress">
-            <label for="session-progress" id="session-label">Objectif de séance</label>
-            <progress id="session-progress" max="1" value="0"></progress>
-          </div>
-          <div class="study" id="study"></div>
-          <p id="status" role="status"></p>
-          </div></div>
-        </section>
+      <div id="targeted-study" hidden>
+        <div class="session-progress">
+          <label for="session-progress" id="session-label">Objectif de séance</label>
+          <progress id="session-progress" max="1" value="0"></progress>
+        </div>
+        <div class="study" id="study"></div>
+        <p id="status" role="status"></p>
       </div>
-    </div>
+    </section>
     <section class="workspace orientation" id="orientation">
       <h2>Master et orientation</h2>
       <p id="programme-summary"></p>

@@ -5,11 +5,6 @@ export function initDiscovery({openPractice, openQuiz, resetQuiz}) {
   const id = name => document.getElementById(name);
   const select = id('unit-select');
   const details = id('unit-details');
-  const panel = id('targeted');
-  const free = id('free');
-  const catalogTab = id('targeted-tab');
-  const freeTab = id('free-tab');
-
   function add(tag, text, into) {
     const element = document.createElement(tag);
     element.textContent = text;
@@ -19,14 +14,6 @@ export function initDiscovery({openPractice, openQuiz, resetQuiz}) {
 
   function link(label, url, into) {
     add('a',label,into).href = url;
-  }
-
-  function view(targeted) {
-    if (!targeted) resetQuiz();
-    panel.hidden = !targeted;
-    free.hidden = targeted;
-    catalogTab.setAttribute('aria-pressed',targeted);
-    freeTab.setAttribute('aria-pressed',!targeted);
   }
 
   for (const semester of [1,2,3,4]) {
@@ -67,14 +54,12 @@ export function initDiscovery({openPractice, openQuiz, resetQuiz}) {
       }
       const action = add('button','Ouvrir les cartes associées',actions);
       action.type = 'button';
-      action.onclick = () => { view(false); openPractice(unit.practice); };
+      action.onclick = () => openPractice(unit.practice);
     } else {
       add('p','Support de cours à intégrer pour proposer les cartes et le quiz de cette UE.',details);
     }
   });
 
-  freeTab.onclick = () => view(false);
-  catalogTab.onclick = () => { view(true); select.focus(); };
   id('programme-summary').textContent = programme.title + ' · ' + programme.year
     + ' · ' + programme.campus + ' · ' + programme.ects + ' ECTS. ' + programme.layout;
   link('Offre de formation AMU',programme.source,id('programme-source'));
@@ -84,5 +69,4 @@ export function initDiscovery({openPractice, openQuiz, resetQuiz}) {
     add('p',item.text,card);
     link('Source officielle',item.source,card);
   }
-  view(false);
 }

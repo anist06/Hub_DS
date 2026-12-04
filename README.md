@@ -33,7 +33,7 @@ Dans `dist/knowledge.mjs`, ajouter une matière avec un identifiant stable, une 
 
 ## Visiter le master
 
-La visite libre conserve les révisions par domaine. La visite ciblée affiche les UE du parcours Data Science 2026–2027 par semestre, avec leurs codes et les ECTS disponibles. Le panneau orientation couvre le stage, l’alternance, le doctorat et les débouchés. Voir [les sources et les supports manquants](docs/sources-master.md).
+Le catalogue affiche les UE du parcours Data Science 2026–2027 par semestre, avec leurs codes et les ECTS disponibles. Le panneau orientation couvre le stage, l’alternance, le doctorat et les débouchés. Voir [les sources et les supports manquants](docs/sources-master.md).
 
 ## Dépôt autonome
 
@@ -68,4 +68,4 @@ Lancer node --env-file=.env eval-llm.mjs --gemini pour obtenir les sorties du co
 
 ## Carnet de questions
 
-Dans Visite ciblée, une UE dotée de supports propose « Poser une question sur cette UE ». Chaque question ouvre une cellule de réponse Markdown et indique ses sources. Le serveur recherche par BM25 dans les passages de cours et de TD, référencés par document et page dans course-notes.mjs. Le carnet et le générateur de quiz utilisent des corpus distincts. Avec Gemini, une rédaction et une relecture distinctes permettent une révision ou une seconde recherche. Sans Gemini, le carnet présente les extraits trouvés. Le carnet reste dans la page et ne stocke pas les conversations.
+Dans le catalogue, une UE dotée de supports propose « Poser une question sur cette UE ». Chaque question ouvre une cellule de réponse Markdown et indique ses sources. Le serveur recherche par BM25 dans les passages de cours et de TD, référencés par document et page dans course-notes.mjs. Le carnet et le générateur de quiz utilisent des corpus distincts. Avec Gemini, une rédaction et une relecture distinctes permettent une révision ou une seconde recherche. Sans Gemini, le carnet présente les extraits trouvés. Le carnet reste dans la page et ne stocke pas les conversations.

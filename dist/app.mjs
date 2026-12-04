@@ -1,6 +1,6 @@
 import { classifyIntent } from './intent.mjs';
 import { initDiscovery } from './discover.mjs';
-import { courses, tracks } from './knowledge.mjs';
+import { courses } from './knowledge.mjs';
 import { canAdvance, difficulties, nextCards, quizPool, readProgress, record, xp } from './engine.mjs';
 
 const byId = id => document.getElementById(id);
@@ -13,7 +13,6 @@ let remediation;
 let sessionCorrect;
 let sessionXp;
 let quizLevel = 1;
-let freeSession;
 let generatedQuiz = false;
 let generationReport;
 const generation = await fetch('/api/quiz/status', {signal:AbortSignal.timeout(2500)})
@@ -57,37 +56,6 @@ function navigation() {
   byId('review-count').textContent = Object.values(progress.cards).filter(card => !card.correct).length;
   byId('level-progress').value = total % 100;
   byId('level-label').textContent = (100 - total % 100) + ' XP avant le prochain niveau';
-  const disciplines = byId('tracks');
-  for (const [position, track] of tracks.entries()) {
-    let entry = disciplines.children[position];
-    if (!entry) {
-      entry = button(track.title, disciplines, () => {
-        course = courses.find(item => item.track === track.id);
-        start(mode);
-      });
-    }
-    entry.setAttribute('aria-pressed', course.track === track.id);
-  }
-
-  const nav = byId('courses');
-  if (nav.dataset.track !== course.track) {
-    nav.replaceChildren();
-    nav.dataset.track = course.track;
-  }
-  for (const [position, item] of courses.filter(item => item.track === course.track).entries()) {
-    let entry = nav.children[position];
-    if (!entry) {
-      entry = button(item.title, nav, () => { course = item; start(mode); });
-      node('small', '', entry);
-    }
-    entry.lastElementChild.textContent = xp(progress,item.id) + ' XP';
-    entry.setAttribute('aria-pressed', course.id === item.id);
-  }
-  byId('week').textContent = course.week ? course.subject + ' · semaine ' + course.week : tracks.find(track => track.id === course.track).title;
-  byId('course-title').textContent = course.title;
-  byId('xp').textContent = xp(progress,course.id) + ' XP';
-  byId('cards').setAttribute('aria-pressed', mode === 'card');
-  byId('quiz').setAttribute('aria-pressed', mode === 'quiz');
 }
 
 function save(card, activity, correct) {
@@ -382,29 +350,21 @@ function render(focus = false) {
     });
   }
 }
-byId('cards').onclick = () => start('card');
-byId('quiz').onclick = () => start('quiz');
+function openStudy(practice, activity) {
+  course = courses.find(item => item.id === practice);
+  byId('targeted-study').hidden = false;
+  start(activity);
+  const control = byId('study').querySelector(activity === 'quiz' ? 'summary' : 'button');
+  control?.focus();
+}
+
 initDiscovery({
-  openPractice(practice) {
-    course = courses.find(item => item.id === practice);
-    start(mode);
-    const heading = byId('course-title');
-    heading.tabIndex = -1;
-    heading.focus();
-  },
-  openQuiz(practice) {
-    freeSession ??= {course, mode};
-    course = courses.find(item => item.id === practice);
-    byId('targeted-study').append(byId('study-session'));
-    start('quiz');
-    byId('study').querySelector('.quiz-field summary')?.focus();
-  },
+  openPractice: practice => openStudy(practice,'card'),
+  openQuiz: practice => openStudy(practice,'quiz'),
   resetQuiz() {
-    if (!freeSession) return;
-    ({course, mode} = freeSession);
-    freeSession = null;
-    byId('free-study').append(byId('study-session'));
-    start(mode);
+    byId('targeted-study').hidden = true;
+    byId('study').replaceChildren();
+    byId('status').replaceChildren();
   },
 });
-start(mode);
+navigation();

@@ -110,19 +110,9 @@ button:disabled { cursor: default; }
 select { width: 100%; background: #fffdf6; border: 1px solid var(--line); border-radius: 9px; padding: 10px; }
 #unit-select { max-width: 680px; }
 .modes, .actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
-.visit-modes { gap: 12px; margin-bottom: 16px; }
-.visit-modes button { font-weight: 700; box-shadow: 2px 3px 0 #b8a98c; }
-.discipline-modes button { border-radius: 18px; padding: 7px 13px; font-size: .9rem; }
-
-.layout { display: grid; grid-template-columns: minmax(210px, .34fr) minmax(0,1fr); gap: 16px; align-items: start; }
-aside, .workspace { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: clamp(15px,2.4vw,26px); box-shadow: 3px 4px 0 #dbccae; }
-#courses, .choices { display: grid; gap: 8px; }
-#courses button { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
-#courses small { white-space: nowrap; font-family: var(--mono); font-size: .73rem; }
-.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-.top h2 { margin-top: 5px; }
+.workspace { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: clamp(15px,2.4vw,26px); box-shadow: 3px 4px 0 #dbccae; }
+.choices { display: grid; gap: 8px; }
 .tag { color: var(--muted); font: 700 .79rem/1.35 var(--mono); margin: 0; }
-.xp { background: #fce4b5; border: 1px solid #bd955d; border-radius: 7px; padding: 5px 10px; white-space: nowrap; font-family: var(--mono); font-size: .86rem; }
 .session-progress { margin: 12px 0 15px; }
 .study {
   background-color: #fffef9;
@@ -188,7 +178,7 @@ aside, .workspace { background: var(--paper); border: 1px solid var(--line); bor
   .study > h3 { animation: paper-in 290ms ease-out both; }
   .answer-reveal { transform-origin: 50% 0; animation: turn-card 320ms ease-out both; }
   .xp-gain { animation: ink-stamp 300ms ease-out both; }
-  #targeted:not([hidden]), #free:not([hidden]) { animation: paper-in 250ms ease-out both; }
+  #targeted { animation: paper-in 250ms ease-out both; }
   progress::-webkit-progress-value { transition: width 230ms ease-out; }
   @keyframes paper-in {
     from { opacity: 0; transform: translateY(9px) rotate(-1deg); }
@@ -206,9 +196,8 @@ aside, .workspace { background: var(--paper); border: 1px solid var(--line); bor
 }
 
 @media (max-width: 780px) {
-  .intro, .layout { grid-template-columns: 1fr; }
+  .intro { grid-template-columns: 1fr; }
   .intro { gap: 22px; }
-  #courses { grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); }
 }
 @media (max-width: 440px) {
   .masthead-inner, main { padding-left: 14px; padding-right: 14px; }

@@ -282,7 +282,7 @@ const m2Packs = [
   {
     "id": "m2-svm",
     "track": "math",
-    "title": "SVM et noyaux · Marmin",
+    "title": "SVM et noyaux",
     "source": "Supports M2 fournis",
     "cards": [
       {
@@ -294,7 +294,7 @@ const m2Packs = [
           "Elle augmente la portée de l’influence d’un point.",
           "Elle transforme le noyau en noyau linéaire."
         ],
-        "source": "Marmin · TP1 SVM, README partie 3, noyau RBF"
+        "source": "TP1 SVM, README partie 3, noyau RBF"
       },
       {
         "id": "scaling",
@@ -305,14 +305,14 @@ const m2Packs = [
           "Sur le test uniquement.",
           "Sur toutes les données avant la séparation."
         ],
-        "source": "Marmin · TP1 SVM, README partie 3, méthode"
+        "source": "TP1 SVM, README partie 3, méthode"
       }
     ]
   },
   {
     "id": "m2-decisions",
     "track": "stats",
-    "title": "Décision et validation · Pudlo",
+    "title": "Décision et validation",
     "source": "Supports M2 fournis",
     "cards": [
       {
@@ -324,7 +324,7 @@ const m2Packs = [
           "Du nombre de plis seulement.",
           "De la taille du fichier d’entrée."
         ],
-        "source": "Pudlo · 01_decision_theory.ipynb, objectifs"
+        "source": "01_decision_theory.ipynb, objectifs"
       },
       {
         "id": "validation",
@@ -335,14 +335,14 @@ const m2Packs = [
           "Une fuite garantit un score plus faible.",
           "Le choix du découpage ne peut pas affecter le score."
         ],
-        "source": "Pudlo · 03_generalization_validation.ipynb, mission"
+        "source": "03_generalization_validation.ipynb, mission"
       }
     ]
   },
   {
     "id": "m2-missing",
     "track": "stats",
-    "title": "Données manquantes · Lorenzo",
+    "title": "Données manquantes",
     "source": "Supports M2 fournis",
     "cards": [
       {
@@ -354,14 +354,14 @@ const m2Packs = [
           "Uniquement l’incertitude sur les lignes entièrement observées.",
           "Uniquement l’incertitude sur le nombre de variables."
         ],
-        "source": "Lorenzo · corrigé TP4, imputation propre"
+        "source": "corrigé TP4, imputation propre"
       }
     ]
   },
   {
     "id": "m2-ddpm",
     "track": "data",
-    "title": "Diffusion DDPM · Richard",
+    "title": "Diffusion DDPM",
     "source": "Supports M2 fournis",
     "cards": [
       {
@@ -373,7 +373,7 @@ const m2Packs = [
           "Déterminer les étiquettes des gaussiennes.",
           "Choisir la proportion d’exemples de validation."
         ],
-        "source": "Richard · ddpm.ipynb, partie 2"
+        "source": "ddpm.ipynb, partie 2"
       },
       {
         "id": "labels",
@@ -384,7 +384,7 @@ const m2Packs = [
           "Comme cible du DDPM à chaque étape.",
           "Pour exclure une des quatre composantes."
         ],
-        "source": "Richard · ddpm.ipynb, question 1"
+        "source": "ddpm.ipynb, question 1"
       }
     ]
   }
