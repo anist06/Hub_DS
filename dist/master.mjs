@@ -10,7 +10,7 @@ export const programme = {
 const m1Supports = {
   SMSAU20: {practice:'smsau20', support:'Lecture_1.pdf'},
   SMSAU21: {practice:'smsau21', support:'00_problems.pdf'},
-  SMSAU23: {practice:'smsau23', support:'Chapitre 1 · Régression linéaire simple'},
+  SMSAU23: {practice:'smsau23', support:'Chapitres 1 à 3 · régression simple, multiple et compléments'},
   SMSAU24: {practice:'smsau24', support:'Données_CM3.pdf'},
   SMSAU26: {practice:'smsau26', support:'Cours Bases de données.pdf'},
   SMSBU27: {practice:'smsbu27', support:'lab2_M1optim.pdf'},

@@ -806,9 +806,241 @@ const sqlQuiz = [
     "source": "Exercice original · SQL et algèbre relationnelle · sélection, projection et jointure"
   }
 ];
+const linearModelQuiz = [
+  {
+    "id": "slope",
+    "difficulty": 1,
+    "question": "Dans le modèle moyen β₀ + β₁x, que mesure β₁ ?",
+    "answer": "La variation de la réponse moyenne quand x augmente d’une unité.",
+    "options": [
+      "La variation de la réponse moyenne quand x augmente d’une unité.",
+      "La réponse moyenne quand x vaut zéro.",
+      "La variance des erreurs."
+    ],
+    "source": "Supports M1 · Modèle linéaire · Chapitre 1 · pente de la droite"
+  },
+  {
+    "id": "intercept",
+    "difficulty": 1,
+    "question": "Que représente β₀ dans le modèle moyen β₀ + β₁x ?",
+    "answer": "La réponse moyenne modélisée pour x = 0.",
+    "options": [
+      "La réponse moyenne modélisée pour x = 0.",
+      "La pente de la droite.",
+      "La somme des résidus au carré."
+    ],
+    "source": "Supports M1 · Modèle linéaire · Chapitre 1 · droite de régression"
+  },
+  {
+    "id": "mean-fit",
+    "difficulty": 1,
+    "question": "Quel intervalle cible la réponse moyenne en x₀ ?",
+    "answer": "Un intervalle de confiance pour la réponse moyenne.",
+    "options": [
+      "Un intervalle de confiance pour la réponse moyenne.",
+      "Un intervalle de prédiction d’une nouvelle observation.",
+      "Un intervalle de confiance pour la pente seulement."
+    ],
+    "source": "Supports M1 · Modèle linéaire · Chapitre 1 · p. 42–45"
+  },
+  {
+    "id": "multi",
+    "difficulty": 1,
+    "question": "Dans une régression avec deux covariables, combien de coefficients comprend le modèle additif avec constante ?",
+    "answer": "Trois.",
+    "options": [
+      "Trois.",
+      "Deux.",
+      "Quatre."
+    ],
+    "source": "Supports M1 · Modèle linéaire · Chapitre 2 · modèle additif"
+  },
+  {
+    "id": "model-criteria",
+    "difficulty": 1,
+    "question": "Quels critères sont présentés pour comparer des modèles en pénalisant leur complexité ?",
+    "answer": "AIC et BIC.",
+    "options": [
+      "AIC et BIC.",
+      "La moyenne et la médiane des résidus.",
+      "Seulement la somme des carrés des résidus."
+    ],
+    "source": "Supports M1 · Modèle linéaire · Chapitre 3 · p. 61–62"
+  },
+  {
+    "id": "compute-fit",
+    "difficulty": 2,
+    "question": "Si la droite ajustée vaut 2 + 3x, quelle est la valeur ajustée pour x = 4 ?",
+    "answer": "14",
+    "options": [
+      "14",
+      "9",
+      "20"
+    ],
+    "source": "Supports M1 · Modèle linéaire · Chapitre 1 · droite de régression"
+  },
+  {
+    "id": "signed-residual",
+    "difficulty": 2,
+    "question": "Une valeur observée vaut 10 et la valeur ajustée 13. Quel est le résidu ?",
+    "answer": "−3",
+    "options": [
+      "−3",
+      "3",
+      "23"
+    ],
+    "source": "Supports M1 · Modèle linéaire · Chapitre 1 · p. 26"
+  },
+  {
+    "id": "sse",
+    "difficulty": 2,
+    "question": "Pour des résidus −2, 1 et 3, quelle est la somme des carrés des résidus ?",
+    "answer": "14",
+    "options": [
+      "14",
+      "2",
+      "6"
+    ],
+    "source": "Supports M1 · Modèle linéaire · Chapitre 1 · p. 23–26"
+  },
+  {
+    "id": "partial-effect",
+    "difficulty": 2,
+    "question": "Le modèle moyen est 2 + 3x − 4z. Si x augmente de 2 et z reste fixe, quelle variation prévoit le modèle ?",
+    "answer": "+6",
+    "options": [
+      "+6",
+      "−8",
+      "+2"
+    ],
+    "source": "Supports M1 · Modèle linéaire · Chapitre 2 · modèle additif"
+  },
+  {
+    "id": "individual",
+    "difficulty": 2,
+    "question": "On veut encadrer la valeur d’une future observation pour un x₀ fixé. Quel intervalle choisir ?",
+    "answer": "L’intervalle de prédiction.",
+    "options": [
+      "L’intervalle de prédiction.",
+      "L’intervalle de confiance de la moyenne.",
+      "L’intervalle de confiance de l’ordonnée à l’origine."
+    ],
+    "source": "Supports M1 · Modèle linéaire · Chapitre 1 · p. 42–45"
+  },
+  {
+    "id": "interaction-slope",
+    "difficulty": 2,
+    "question": "Dans le modèle 1 + 2x + 3z + 4xz, quelle est la pente en x pour z = 1 ?",
+    "answer": "6",
+    "options": [
+      "6",
+      "2",
+      "9"
+    ],
+    "source": "Supports M1 · Modèle linéaire · Chapitre 2 · p. 48, exercice adapté"
+  },
+  {
+    "id": "aic-select",
+    "difficulty": 2,
+    "question": "Deux modèles ajustés aux mêmes données ont des AIC de 120 et 112. Quel modèle l’AIC préfère-t-il ?",
+    "answer": "Celui à 112.",
+    "options": [
+      "Celui à 112.",
+      "Celui à 120.",
+      "Celui qui a le plus de coefficients."
+    ],
+    "source": "Supports M1 · Modèle linéaire · Chapitre 3 · p. 61–62"
+  },
+  {
+    "id": "extra-variation",
+    "difficulty": 3,
+    "question": "Pourquoi l’intervalle de prédiction est-il plus large que celui de la moyenne, à x₀ et niveau identiques ?",
+    "answer": "Il inclut la variabilité propre à la future observation.",
+    "options": [
+      "Il inclut la variabilité propre à la future observation.",
+      "Il ignore l’estimation de la moyenne.",
+      "Il utilise deux fois plus de covariables."
+    ],
+    "source": "Supports M1 · Modèle linéaire · Chapitre 2 · p. 41–42"
+  },
+  {
+    "id": "fan",
+    "difficulty": 3,
+    "question": "Un graphique des résidus montre une dispersion croissante avec x. Quelle hypothèse faut-il examiner ?",
+    "answer": "L’homoscédasticité.",
+    "options": [
+      "L’homoscédasticité.",
+      "Le nombre de covariables.",
+      "La présence d’une constante dans tous les cas."
+    ],
+    "source": "Supports M1 · Modèle linéaire · Chapitre 1 · p. 47 et 57"
+  },
+  {
+    "id": "r2-trap",
+    "difficulty": 3,
+    "question": "Pourquoi un R² d’entraînement plus élevé après ajout de variables ne garantit-il pas une meilleure prédiction ?",
+    "answer": "Le modèle plus flexible peut mieux ajuster le bruit d’entraînement.",
+    "options": [
+      "Le modèle plus flexible peut mieux ajuster le bruit d’entraînement.",
+      "Le R² d’entraînement mesure directement l’erreur future.",
+      "Un nouveau prédicteur supprime toute variance résiduelle."
+    ],
+    "source": "Supports M1 · Modèle linéaire · Chapitre 2 · p. 26–28"
+  },
+  {
+    "id": "interaction-meaning",
+    "difficulty": 3,
+    "question": "Dans β₀ + β₁x + β₂z + β₃xz, que signifie un β₃ non nul ?",
+    "answer": "L’effet modélisé de x sur la moyenne dépend de z.",
+    "options": [
+      "L’effet modélisé de x sur la moyenne dépend de z.",
+      "La pente en x est toujours égale à β₁.",
+      "La moyenne ne dépend plus de x."
+    ],
+    "source": "Supports M1 · Modèle linéaire · Chapitre 2 · p. 48"
+  },
+  {
+    "id": "ridge",
+    "difficulty": 3,
+    "question": "Que fait une régularisation ridge plus forte dans un modèle linéaire ?",
+    "answer": "Elle pénalise davantage les grands coefficients.",
+    "options": [
+      "Elle pénalise davantage les grands coefficients.",
+      "Elle impose un ajustement parfait aux données.",
+      "Elle enlève la pénalité des moindres carrés."
+    ],
+    "source": "Supports M1 · Modèle linéaire · Chapitre 3 · p. 29–30"
+  },
+  {
+    "id": "aic-tradeoff",
+    "difficulty": 3,
+    "question": "Un modèle plus complexe améliore un peu la vraisemblance mais son AIC augmente. Pourquoi ?",
+    "answer": "Le gain d’ajustement ne compense pas la pénalité de complexité.",
+    "options": [
+      "Le gain d’ajustement ne compense pas la pénalité de complexité.",
+      "L’AIC récompense systématiquement l’ajout de variables.",
+      "L’AIC est uniquement fonction de la taille de l’échantillon."
+    ],
+    "source": "Supports M1 · Modèle linéaire · Chapitre 3 · p. 61–62"
+  },
+  {
+    "id": "irreducible",
+    "difficulty": 3,
+    "question": "Avec beaucoup de données, pourquoi l’intervalle de prédiction peut-il garder une largeur non nulle ?",
+    "answer": "L’incertitude sur une nouvelle observation subsiste même si la moyenne est bien estimée.",
+    "options": [
+      "L’incertitude sur une nouvelle observation subsiste même si la moyenne est bien estimée.",
+      "L’erreur d’estimation de la moyenne ne peut jamais diminuer.",
+      "La taille d’échantillon élargit toujours l’intervalle."
+    ],
+    "source": "Supports M1 · Modèle linéaire · Chapitre 2 · p. 41–42"
+  }
+];
+
+const extraQuestions = {smsau23:linearModelQuiz, smsau26:sqlQuiz};
 export const courses = [
   ...masterSubjects,
   ...m2Packs,
-  ...m1Packs.map(pack => pack.id === 'smsau26' ? {...pack, cards:[...pack.cards, ...sqlQuiz]} : pack),
+  ...m1Packs.map(pack => ({...pack, cards:[...pack.cards, ...(extraQuestions[pack.id] ?? [])]})),
   ...llmModules.map(module => ({...module, track:'data', subject:'LLM & Data Science'})),
 ];

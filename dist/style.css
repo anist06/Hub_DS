@@ -158,6 +158,8 @@ aside, .workspace { background: var(--paper); border: 1px solid var(--line); bor
   background: #fffdf6;
   cursor: pointer;
 }
+.quiz-field-fixed summary { cursor: default; }
+.quiz-field-fixed summary::after { display: none; }
 .quiz-field summary::-webkit-details-marker { display: none; }
 .quiz-field summary::after { content: "▾"; grid-column: 2; grid-row: 1 / span 2; }
 .quiz-field[open] summary::after { content: "▴"; }

@@ -102,6 +102,9 @@ function configureQuiz(panel, suggested = 1, preferredCount = 5) {
     menu.id = id;
     const summary = node('summary','',menu);
     node('span',label,summary,'quiz-field-label');
+    summary.addEventListener('click',event => {
+      if (menu.classList.contains('quiz-field-fixed')) event.preventDefault();
+    });
     const selected = node('strong','',summary);
     const choices = node('div','',menu,'quiz-field-options');
     choices.setAttribute('role','group');
@@ -118,6 +121,9 @@ function configureQuiz(panel, suggested = 1, preferredCount = 5) {
       setOptions(options, current) {
         value = current;
         selected.textContent = options.find(option => option.value === current).label;
+        menu.classList.toggle('quiz-field-fixed',options.length === 1);
+        summary.tabIndex = options.length === 1 ? -1 : 0;
+        if (options.length === 1) menu.open = false;
         choices.replaceChildren();
         for (const option of options) {
           const choice = button(option.label,choices,() => {
@@ -126,7 +132,6 @@ function configureQuiz(panel, suggested = 1, preferredCount = 5) {
             summary.focus();
             onPick?.();
           });
-          choice.disabled = option.disabled ?? false;
           choice.setAttribute('aria-pressed',option.value === current);
         }
       },
@@ -135,18 +140,20 @@ function configureQuiz(panel, suggested = 1, preferredCount = 5) {
 
   const level = field('Difficulté','quiz-difficulty',updateCount);
   const count = field('Nombre de questions','quiz-count');
+  const availability = node('p','',form,'source');
   const levels = difficulties.map((name, position) => {
     const value = position + 1;
     const available = quizPool(course,progress,value).length;
-    return {value, label:name + ' · ' + (available || 'indisponible'), disabled:!available};
-  });
-  const first = levels.find(option => !option.disabled);
+    return {value, label:name, available};
+  }).filter(option => option.available);
+  const first = levels[0];
   if (!first) return;
-  const initialLevel = levels.some(option => option.value === suggested && !option.disabled) ? suggested : first.value;
+  const initialLevel = levels.some(option => option.value === suggested) ? suggested : first.value;
   level.setOptions(levels,initialLevel);
 
   function updateCount() {
     const available = quizPool(course,progress,level.value).length;
+    availability.textContent = available === 1 ? '1 question disponible à ce niveau.' : available + ' questions disponibles à ce niveau.';
     const options = Array.from({length:available},(_,index) => ({value:index + 1,label:String(index + 1)}));
     count.setOptions(options,Math.min(preferredCount,available));
   }
