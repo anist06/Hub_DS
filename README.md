@@ -51,3 +51,17 @@ La banque locale fonctionne hors ligne. Pour activer la génération dans les qu
     node --env-file=.env serve.mjs
 
 Cocher « Générer des questions avec Gemini » dans la préparation du quiz. Ce mode propose les trois niveaux et jusqu'à sept questions pour chaque cours doté de fiches. En visite ciblée, une UE doit être liée à son propre support. Le serveur recherche les passages dans les fiches et notes embarquées du cours choisi, puis transmet le contexte à Gemini. Les options sont contrôlées et la réponse est ancrée à une fiche existante. Les questions générées sont identifiées comme telles dans le quiz et ne modifient pas la banque locale.
+
+## Liens avec les TP LLM
+
+| Semaine | Usage dans le Hub |
+| --- | --- |
+| 1 — Tokenisation | Le moteur BM25 tokenise les textes. Les appels Gemini remontent les tokens déclarés par le fournisseur lorsque disponibles. |
+| 2 — Hugging Face | Fiches de révision disponibles. Aucune pipeline HF exécutée dans cette version. |
+| 3 — Prompts et outils | Writer avec consignes, format JSON, validation locale du nombre, des choix et du rattachement à une fiche, puis feedback de correction. |
+| 4 — Classification | Le coach classe la demande de révision en trois intentions avec un Naive Bayes entraîné sur de courts exemples annotés. Il peut s’abstenir. |
+| 5 — RAG et agent | BM25 sur le corpus du cours, génération sourcée, appel indépendant de relecture et nouvelle recherche sur demande du relecteur. Budget de deux tentatives. |
+
+Lancer node eval-llm.mjs pour reproduire les comparaisons hors ligne. Le jeu synthétique de classification est distinct de l'entraînement, mais petit. Le scénario de recherche est construit pour illustrer le rôle de la rareté des mots, et le scénario de boucle utilise des réponses simulées. Ces résultats ne mesurent pas la qualité réelle de Gemini.
+
+Lancer node --env-file=.env eval-llm.mjs --gemini pour obtenir les sorties du comparatif réel avec un passage ou deux tentatives, les traces, le temps et les tokens disponibles. Relire les questions contre les fiches avant d'attribuer une note de qualité. Les budgets du fournisseur ne sont pas estimés ici. La recherche est lexicale et le corpus est constitué des fiches et notes locales.

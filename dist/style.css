@@ -216,3 +216,6 @@ aside, .workspace { background: var(--paper); border: 1px solid var(--line); bor
   .scorecard { padding: 12px; }
   .dashboard > div { padding: 6px; }
 }
+
+.quiz-coach input { display: block; width: 100%; padding: 8px; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+.quiz-coach summary, .generation-trace summary { cursor: pointer; font-weight: 650; }

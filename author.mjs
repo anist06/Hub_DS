@@ -30,7 +30,7 @@ export function geminiConfigured() {
   return Boolean(process.env.GEMINI_API_KEY && /^[a-z0-9.-]+$/.test(process.env.GEMINI_MODEL ?? ''));
 }
 
-export async function gemini(input, instruction = 'Crée un brouillon de quiz à partir de la fiche. Retourne un objet JSON avec question et options (trois chaînes) et conserve exactement la bonne réponse. Corrige le défaut indiqué dans feedback.') {
+export async function gemini(input, instruction = 'Crée un brouillon de quiz à partir de la fiche. Retourne un objet JSON avec question et options (trois chaînes) et conserve exactement la bonne réponse. Corrige le défaut indiqué dans feedback.', onUsage = () => {}) {
   const model = process.env.GEMINI_MODEL;
   const key = process.env.GEMINI_API_KEY;
   if (!key || !model || !/^[a-z0-9.-]+$/.test(model)) throw new Error('Configurer GEMINI_API_KEY et GEMINI_MODEL.');
@@ -45,6 +45,7 @@ export async function gemini(input, instruction = 'Crée un brouillon de quiz à
   });
   if (!response.ok) throw new Error('Gemini HTTP ' + response.status);
   const body = await response.json();
+  onUsage(body.usageMetadata);
   const content = body.candidates?.[0]?.content?.parts?.find(part => !part.thought)?.text;
   try { return JSON.parse(content); }
   catch { return null; }

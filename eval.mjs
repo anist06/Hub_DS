@@ -14,7 +14,8 @@ const generated = await generateQuiz(testedCourse,3,1,[],async input => {
   return {questions:[{anchorId:anchor.id,question:'Quel principe justifie l’approche du diagnostic sur cet exemple ?',options:anchor.options}]};
 });
 assert.equal(generationAttempts,2);
-assert.ok(testedCourse.cards.some(card => card.id === generated[0].id && card.answer === generated[0].answer));
+assert.ok(testedCourse.cards.some(card => card.id === generated.questions[0].id && card.answer === generated.questions[0].answer));
+assert.equal(generated.trace.length,2);
 assert.equal(new Set(courses.map(course => course.id)).size,courses.length);
 assert.ok(tracks.every(track => courses.some(course => course.track === track.id)));
 assert.equal(new Set(units.map(unit => unit.code)).size,units.length);

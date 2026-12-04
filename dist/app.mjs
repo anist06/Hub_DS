@@ -1,3 +1,4 @@
+import { classifyIntent } from './intent.mjs';
 import { initDiscovery } from './discover.mjs';
 import { courses, tracks } from './knowledge.mjs';
 import { canAdvance, difficulties, nextCards, quizPool, readProgress, record, xp } from './engine.mjs';
@@ -14,6 +15,7 @@ let sessionXp;
 let quizLevel = 1;
 let freeSession;
 let generatedQuiz = false;
+let generationReport;
 const generation = await fetch('/api/quiz/status', {signal:AbortSignal.timeout(2500)})
   .then(response => response.ok ? response.json() : {})
   .catch(() => ({}));
@@ -36,7 +38,10 @@ function button(label, parent, action, primary = false) {
 function start(activity, questions = null) {
   mode = activity;
   queue = activity === 'card' ? nextCards(course, progress) : questions;
-  if (!questions) generatedQuiz = false;
+  if (!questions) {
+    generatedQuiz = false;
+    generationReport = undefined;
+  }
   index = 0;
   remediation = false;
   sessionCorrect = 0;
@@ -97,6 +102,22 @@ function save(card, activity, correct) {
   feedback.replaceChildren();
   node('span',status,feedback,result.gained ? 'xp-gain' : undefined);
   navigation();
+}
+
+function showTrace(report, panel) {
+  if (!report?.trace?.length) return;
+  const details = node('details','',panel,'generation-trace');
+  node('summary','Trace de génération et de contrôle',details);
+  for (const step of report.trace) {
+    node('p','Tentative ' + step.attempt + ' · ' + (step.review?.status ?? step.check ?? 'en cours'),details);
+    if (step.review?.feedback) node('p',step.review.feedback,details);
+    const hits = step.passages.flatMap(entry => entry.retrieved.map(hit => entry.anchor + ' → ' + hit.id + ' (' + hit.score.toFixed(2) + ')'));
+    if (hits.length) node('p','Recherche BM25 · ' + hits.join(' · '),details,'source');
+  }
+  if (report.metrics) {
+    const {elapsedMs,inputTokens,outputTokens} = report.metrics;
+    node('p',elapsedMs + ' ms · tokens entrée/sortie : ' + (inputTokens ?? '?') + ' / ' + (outputTokens ?? '?'),details,'source');
+  }
 }
 
 function configureQuiz(panel, suggested = 1, preferredCount = 5, useGeneration = false, previous = []) {
@@ -177,6 +198,25 @@ function configureQuiz(panel, suggested = 1, preferredCount = 5, useGeneration =
     const options = Array.from({length:available},(_,index) => ({value:index + 1,label:String(index + 1)}));
     count.setOptions(options,Math.min(preferredCount,available));
   }
+  const coach = node('details','',form,'quiz-coach');
+  node('summary','M’aider à choisir une difficulté',coach);
+  const goal = node('label','Qu’est-ce que tu veux travailler ?',coach);
+  const goalInput = node('input','',goal);
+  goalInput.type = 'text';
+  goalInput.maxLength = 180;
+  const suggestion = node('p','',coach,'source');
+  suggestion.setAttribute('role','status');
+  button('Suggérer un niveau',coach,() => {
+    const predicted = classifyIntent(goalInput.value);
+    if (!predicted) {
+      suggestion.textContent = 'Précise ton objectif : mémoriser une définition, résoudre un exercice ou justifier un résultat.';
+      return;
+    }
+    const available = live?.checked || quizPool(course,progress,predicted).length;
+    if (available) updateLevels(predicted);
+    suggestion.textContent = available ? 'Niveau suggéré : ' + difficulties[predicted - 1]
+      : 'Niveau suggéré : ' + difficulties[predicted - 1] + '. Aucune question locale à ce niveau.';
+  });
   updateLevels(suggested);
   if (live) live.onchange = () => updateLevels(level.value);
   const launch = node('button','Lancer le quiz',form,'primary');
@@ -196,15 +236,18 @@ function configureQuiz(panel, suggested = 1, preferredCount = 5, useGeneration =
           method:'POST',
           headers:{'Content-Type':'application/json'},
           body:JSON.stringify({courseId:course.id,difficulty,count:length,exclude:previous}),
-          signal:AbortSignal.timeout(30000),
+          signal:AbortSignal.timeout(50000),
         });
         const result = await response.json();
         if (!form.isConnected) return;
         if (!response.ok) {
           availability.textContent = result.error ?? 'La génération a échoué.';
+          panel.querySelector('.generation-trace')?.remove();
+          showTrace(result,panel);
           return;
         }
         questions = result.questions;
+        generationReport = result;
       } catch {
         if (form.isConnected) availability.textContent = 'Génération indisponible. Réessaie ou utilise la banque locale.';
         return;
@@ -248,6 +291,7 @@ function render(focus = false) {
     const replay = quizPool(course,progress,quizLevel,previous);
     const unseen = replay.length - total;
     node('p',score + ' % · ' + difficulties[quizLevel - 1],panel);
+    if (generatedQuiz) showTrace(generationReport,panel);
     const hasNextLevel = nextLevel <= difficulties.length && (generatedQuiz || quizPool(course,progress,nextLevel).length > 0);
     const qualified = canAdvance(sessionCorrect,total);
     if (hasNextLevel && !qualified) {
