@@ -40,7 +40,13 @@ const m2Modules = {
   SMSCU68: [
     {code:'SMSC57A', title:'Statistique de la science des données 1', practice:'m2-decisions', support:'Décision, validation, arbres, forêts et calibration'},
     {code:'SMSC68A', title:'Statistique de la science des données 2', practice:'m2-missing', support:'CM 1–4 et TP · EM, données manquantes et imputation'},
-    {code:'SMSCU68-JC', title:'Journal club', practice:'m2-journal', support:'Articles et exposé sur la stratégie data/IA, la prédiction et l’inférence', local:true},
+    {
+      code:'SMSCU68-JC', title:'Journal club', practice:'m2-journal', support:'Articles scientifiques', local:true,
+      readings:[
+        {title:'How to Define and Execute Your Data and AI Strategy', prompt:'Quel cas d’usage choisirais-tu en priorité, et sur quels critères ?'},
+        {title:'A Balanced Perspective on Prediction and Inference for Data Science in Industry', prompt:'Dans quel cas un bon score prédictif ne suffit-il pas pour répondre à la question posée ?'},
+      ],
+    },
   ],
 };
 

@@ -17,6 +17,17 @@ export function initDiscovery({openPractice, openQuiz, resetQuiz}) {
     add('a',label,into).href = url;
   }
 
+  function addNotebookButton(unit, parent) {
+    const ask = add('button',unit.readings ? 'Poser une question sur un article' : 'Poser une question sur cette UE',parent);
+    ask.type = 'button';
+    let input;
+    ask.onclick = () => {
+      resetQuiz();
+      input ??= mountNotebook(unit,details);
+      input.focus();
+    };
+  }
+
   for (const semester of [1,2,3,4]) {
     const group = add('optgroup','',select);
     group.label = (semester <= 2 ? 'M1' : 'M2') + ' · semestre ' + semester;
@@ -37,6 +48,18 @@ export function initDiscovery({openPractice, openQuiz, resetQuiz}) {
     add('h3',unit.title,details);
     add('p',[unit.local ? 'Composante de ' + unit.parent : unit.code,'S' + unit.semester,unit.ects && unit.ects + ' ECTS',unit.optional && 'Option'].filter(Boolean).join(' · '),details);
     link('Consulter la maquette AMU',programme.source,details);
+    if (unit.readings) {
+      add('p','Lis les articles proposés, puis échange sur leurs résultats, leurs méthodes et leurs limites.',details);
+      add('h4','Articles à lire et pistes de discussion',details);
+      const readings = add('ul','',details);
+      for (const reading of unit.readings) {
+        const item = add('li','',readings);
+        add('cite',reading.title,item);
+        add('p',reading.prompt,item);
+      }
+      addNotebookButton(unit,details);
+      return;
+    }
     if (unit.practice) {
       add('p',unit.support ? 'Support partiel · ' + unit.support : 'Des cartes de démonstration sont disponibles sur une notion liée.',details);
       const actions = add('div','',details);
@@ -48,14 +71,7 @@ export function initDiscovery({openPractice, openQuiz, resetQuiz}) {
         quiz.type = 'button';
         quiz.className = 'primary';
         quiz.onclick = () => openQuiz(unit.practice);
-        const ask = add('button','Poser une question sur cette UE',actions);
-        ask.type = 'button';
-        let input;
-        ask.onclick = () => {
-          resetQuiz();
-          input ??= mountNotebook(unit,details);
-          input.focus();
-        };
+        addNotebookButton(unit,actions);
       } else {
         add('p','Quiz de cette UE en attente du support de cours.',details);
       }

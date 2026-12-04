@@ -60,10 +60,11 @@ export function renderMarkdown(markdown,parent) {
 export function mountNotebook(unit,parent) {
   const section = add('section','',parent,'course-notebook');
   add('h3','Carnet de questions',section);
-  add('p',unit.code + ' · Réponses limitées aux passages de cours et de TD indexés pour cette UE.',section,'source');
+  add('p',unit.readings ? 'Réponses fondées sur les passages indexés des lectures du Journal club.' :
+    unit.code + ' · Réponses limitées aux passages de cours et de TD indexés pour cette UE.',section,'source');
   const log = add('div','',section,'notebook-log');
   const form = add('form','',section,'notebook-cell');
-  const label = add('label','Ta question de cours',form);
+  const label = add('label',unit.readings ? 'Ta question sur un article' : 'Ta question de cours',form);
   const input = add('textarea','',label);
   input.rows = 3;
   input.minLength = 5;

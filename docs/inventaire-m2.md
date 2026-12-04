@@ -12,6 +12,8 @@
 
 Les rapprochements de contenu ont été confirmés par les étudiants. Les deux modules de mathématiques relèvent de SMSCU67, ceux de statistique de SMSCU68. Les nouveaux ensembles sont des sélections de révision partielles. Les notes et exercices intégrés sont autonomes. Le Hub utilise des reformulations et des références, et les dépôts de cours, données brutes et supports originaux restent à leurs emplacements.
 
+Le Journal club est une activité de lecture et de discussion des articles proposés. Le Hub présente les lectures et des pistes de discussion.
+
 Le programme M2 2026 fourni (p. 5) situe Programmation Python dans SMSCU66 et Journal club dans SMSCU68. Programmation Python couvre Pandas, les API HTTP, Docker et le RAG. Le dossier nommé « renfort infos 1 » contient le support « Science des données 1 – M2 DS », rattaché à SMSC65A au S3. Un éventuel rattachement distinct à Renfort informatique 1 au S4 reste à confirmer.
 
 Le lot ajoute aussi les diapos VAE, le TD de sous-différentiel, les handouts de boosting et calibration ainsi que les CM sur EM. Les documents administratifs, les travaux étudiants et les pièces de correspondance restent en dehors du corpus. Les supports de débruitage et Plug-and-Play sont repérés et restent à dépouiller.
