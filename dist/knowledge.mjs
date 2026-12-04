@@ -389,8 +389,196 @@ const m2Packs = [
     ]
   }
 ];
+const m1Packs = [
+  {
+    "id": "smsau20",
+    "track": "math",
+    "title": "Applied mathematics · M1",
+    "source": "Lecture_1.pdf",
+    "cards": [
+      {
+        "id": "rank",
+        "question": "Pour une application linéaire de ℝⁿ vers ℝᵐ, que donne le théorème du rang ?",
+        "answer": "dim(ker f) + rang(f) = n.",
+        "options": [
+          "dim(ker f) + rang(f) = n.",
+          "dim(ker f) + rang(f) = m.",
+          "dim(ker f) = rang(f)."
+        ],
+        "source": "Lecture_1.pdf · p. 14, théorème 1.5"
+      }
+    ]
+  },
+  {
+    "id": "smsau21",
+    "track": "stats",
+    "title": "Statistics · M1",
+    "source": "00_problems.pdf",
+    "cards": [
+      {
+        "id": "ci",
+        "question": "Dans le TD de régression, que quantifie l’intervalle de confiance de la pente ?",
+        "answer": "L’incertitude d’estimation du coefficient de pente.",
+        "options": [
+          "L’incertitude d’estimation du coefficient de pente.",
+          "La dispersion de toutes les réponses individuelles autour de la droite.",
+          "La probabilité que chaque observation soit sur la droite."
+        ],
+        "source": "00_problems.pdf · p. 1, exercice sur la pente"
+      }
+    ]
+  },
+  {
+    "id": "smsau23",
+    "track": "stats",
+    "title": "Modèle linéaire · M1",
+    "source": "Chapitre 1 · Régression linéaire simple",
+    "cards": [
+      {
+        "id": "ols",
+        "question": "Quel critère minimise le fit par moindres carrés ordinaires ?",
+        "answer": "La somme des carrés des écarts entre valeurs observées et ajustées.",
+        "options": [
+          "La somme des carrés des écarts entre valeurs observées et ajustées.",
+          "La somme des valeurs absolues des écarts.",
+          "Le plus grand écart absolu."
+        ],
+        "source": "Chapitre 1 · Régression linéaire simple · p. 23–24"
+      },
+      {
+        "id": "resid",
+        "question": "Comment calcule-t-on le résidu d’une observation ?",
+        "answer": "Valeur observée moins valeur ajustée.",
+        "options": [
+          "Valeur observée moins valeur ajustée.",
+          "Valeur ajustée moins moyenne des prédictions.",
+          "Valeur observée moins vraie moyenne conditionnelle."
+        ],
+        "source": "Chapitre 1 · Régression linéaire simple · p. 2, objectifs sur les résidus"
+      }
+    ]
+  },
+  {
+    "id": "smsau24",
+    "track": "data",
+    "title": "Données : manipulation et visualisation · M1",
+    "source": "Données_CM3.pdf",
+    "cards": [
+      {
+        "id": "aggregation",
+        "question": "Quelle opération produit une moyenne par catégorie ?",
+        "answer": "Regrouper les observations par catégorie, puis agréger par moyenne.",
+        "options": [
+          "Regrouper les observations par catégorie, puis agréger par moyenne.",
+          "Trier les observations décroissantes.",
+          "Joindre une seconde table sans agrégation."
+        ],
+        "source": "Données_CM3.pdf · p. 17, agrégation"
+      },
+      {
+        "id": "join",
+        "question": "Dans l’exemple avec la table airports, à quoi sert la jointure ?",
+        "answer": "Associer les noms d’aéroports aux lignes à partir du code commun.",
+        "options": [
+          "Associer les noms d’aéroports aux lignes à partir du code commun.",
+          "Trier les aéroports par ordre alphabétique.",
+          "Calculer une moyenne sur les noms d’aéroports."
+        ],
+        "source": "Données_CM3.pdf · p. 25, exemple merge"
+      }
+    ]
+  },
+  {
+    "id": "smsau26",
+    "track": "data",
+    "title": "SQL et algèbre relationnelle · M1",
+    "source": "Cours Bases de données.pdf",
+    "cards": [
+      {
+        "id": "project",
+        "question": "En algèbre relationnelle, quelle opération retient certains attributs ?",
+        "answer": "La projection.",
+        "options": [
+          "La projection.",
+          "La sélection.",
+          "Le produit cartésien."
+        ],
+        "source": "Cours Bases de données.pdf · p. 23–24"
+      },
+      {
+        "id": "select",
+        "question": "Quelle opération retient les tuples qui vérifient un prédicat ?",
+        "answer": "La sélection.",
+        "options": [
+          "La sélection.",
+          "La projection.",
+          "Le renommage."
+        ],
+        "source": "Cours Bases de données.pdf · p. 23"
+      }
+    ]
+  },
+  {
+    "id": "smsbu27",
+    "track": "math",
+    "title": "Optimization · M1",
+    "source": "lab2_M1optim.pdf",
+    "cards": [
+      {
+        "id": "blocks",
+        "question": "Dans le TP, pourquoi fixe-t-on un facteur à la fois ?",
+        "answer": "Chaque sous-problème devient convexe lorsque l’autre facteur est fixé.",
+        "options": [
+          "Chaque sous-problème devient convexe lorsque l’autre facteur est fixé.",
+          "Le problème conjoint est alors prouvé strictement convexe.",
+          "Cela impose de résoudre les deux sous-problèmes sans contrainte."
+        ],
+        "source": "lab2_M1optim.pdf · p. 1–2, optimisation par blocs"
+      }
+    ]
+  },
+  {
+    "id": "smsbu28",
+    "track": "math",
+    "title": "Markov chains · M1",
+    "source": "TD1.pdf",
+    "cards": [
+      {
+        "id": "transition",
+        "question": "Dans la convention du TD, que représente pᵢⱼ ?",
+        "answer": "La probabilité d’aller en j au prochain pas sachant que l’état courant est i.",
+        "options": [
+          "La probabilité d’aller en j au prochain pas sachant que l’état courant est i.",
+          "La probabilité d’être initialement en i et j en même temps.",
+          "La probabilité de rester en i pour toujours."
+        ],
+        "source": "TD1.pdf · p. 1, matrice de transition"
+      }
+    ]
+  },
+  {
+    "id": "smsbu32",
+    "track": "stats",
+    "title": "Classification · M1",
+    "source": "fiche1.pdf",
+    "cards": [
+      {
+        "id": "distance",
+        "question": "Pour les points (0,0) et (3,4), quelles sont les distances euclidienne puis de Manhattan ?",
+        "answer": "5 puis 7.",
+        "options": [
+          "5 puis 7.",
+          "7 puis 5.",
+          "25 puis 7."
+        ],
+        "source": "fiche1.pdf · p. 2, exercice 2 adapté"
+      }
+    ]
+  }
+];
 export const courses = [
   ...masterSubjects,
   ...m2Packs,
+  ...m1Packs,
   ...llmModules.map(module => ({...module, track:'data', subject:'LLM & Data Science'})),
 ];

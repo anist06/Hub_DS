@@ -7,6 +7,16 @@ export const programme = {
   layout: 'En M1, des enseignements communs et des UE de parcours. En M2, des enseignements spécialisés. Chaque semestre vaut 30 ECTS.',
 };
 
+const m1Supports = {
+  SMSAU20: {practice:'smsau20', support:'Lecture_1.pdf'},
+  SMSAU21: {practice:'smsau21', support:'00_problems.pdf'},
+  SMSAU23: {practice:'smsau23', support:'Chapitre 1 · Régression linéaire simple'},
+  SMSAU24: {practice:'smsau24', support:'Données_CM3.pdf'},
+  SMSAU26: {practice:'smsau26', support:'Cours Bases de données.pdf'},
+  SMSBU27: {practice:'smsbu27', support:'lab2_M1optim.pdf'},
+  SMSBU28: {practice:'smsbu28', support:'TD1.pdf'},
+  SMSBU32: {practice:'smsbu32', support:'fiche1.pdf'},
+};
 export const units = [
   {
     "semester": 1,
@@ -208,7 +218,7 @@ export const units = [
     "code": "SMSDU30",
     "title": "Stage ou alternance"
   }
-];
+].map(unit => ({...unit, ...m1Supports[unit.code]}));
 
 export const orientation = [
   { title: 'Stage', text: 'La maquette annonce deux mois en M1 et quatre à six mois en M2 pour le stage. Le S4 prévoit un choix entre stage et alternance. Confirmer les dates et la durée de votre promotion avec le secrétariat.',
